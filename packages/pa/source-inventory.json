@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report": "pa",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "kind": "source-install-candidate",
   "files": [
     {
@@ -26,23 +26,23 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 1877,
-      "sha256": "233d71e30f44860be7d354cb28f9140b996cf51d36c422879b6af3e14606bd4a"
+      "bytes": 2487,
+      "sha256": "47aa7eba08864e458f667a250473d2e4ed90d5d49d77d75f0f20750d5c276897"
     },
     {
       "path": "README.md",
-      "bytes": 4656,
-      "sha256": "b129b651f65a3a22ae7ffe6437d8a01f1d1241f34e1a93d128fef6eb7762b6b2"
+      "bytes": 5044,
+      "sha256": "7bd2e0f1ee2367b40e696bb3eaebf8d8447f6b424ca0ea61b7510f0108668134"
     },
     {
       "path": "VERSION",
       "bytes": 6,
-      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9"
+      "sha256": "71015c979ccb0fc8a0be7ca0ae83046ab045cdc2c8faa09fb2f0f7e440f9b4a6"
     },
     {
       "path": "build_performance_workbook.mjs",
-      "bytes": 21466,
-      "sha256": "8498db86e0fef0329a1a8b1c366a12892474ea15734144220d74bc237bcd8bbe"
+      "bytes": 21593,
+      "sha256": "d5b860a383fcaf3c70baeea3d89d561b6306b9b58e98e80d650640d6f544e9a8"
     },
     {
       "path": "config/project.example.json",
@@ -52,7 +52,7 @@
     {
       "path": "docs/github-sync-plan.md",
       "bytes": 4403,
-      "sha256": "3f633071e99058ecf67a4bbd7bcf30251e6489207afba4c4d043615863c6b71c"
+      "sha256": "d256131b541227d8a1c1ef08f0ed5a157e52280d235cb3fc88994d97155aa682"
     },
     {
       "path": "docs/trend-data-contract-plan.md",
@@ -61,8 +61,8 @@
     },
     {
       "path": "docs/validation.md",
-      "bytes": 5183,
-      "sha256": "a145e92724d021f0fbb1372ce7ed44c44165b359a2ef9a267a1ee8eb03050bdd"
+      "bytes": 6997,
+      "sha256": "8a78e654f4055a7ef521ae38271832dfa30eb229bf2925c1656f975d5bd67078"
     },
     {
       "path": "pa_asup_network.py",
@@ -131,8 +131,8 @@
     },
     {
       "path": "run_pa_report.py",
-      "bytes": 13358,
-      "sha256": "e155fe5867838d24dd7dda5ac758a969b7a0fbf4d831b785f8ed4e34d27ff5b7"
+      "bytes": 16160,
+      "sha256": "8f78342314fd082c0f7d495f8062411a318b22aa41a22b83394d1d8a67c43b71"
     },
     {
       "path": "run_performance_v2.py",
@@ -141,8 +141,8 @@
     },
     {
       "path": "skills/netapp-pa-report/SKILL.md",
-      "bytes": 4031,
-      "sha256": "c2e110115784e9c7fcb2178e2f3452322c690b44fe8b02a43f30b4ff72836565"
+      "bytes": 4687,
+      "sha256": "f2dfdb60e525c8cb1da80d75b07e9273859e839444e736fc7d23e5e7b2f8302f"
     },
     {
       "path": "skills/netapp-pa-report/agents/openai.yaml",
@@ -151,13 +151,13 @@
     },
     {
       "path": "skills/netapp-pa-report/references/maintenance.md",
-      "bytes": 4733,
-      "sha256": "51bd44ca7aa9bc9ae0f7a5e9e809c1ec055c614309ee91cbc7867b767f0a1dbd"
+      "bytes": 5169,
+      "sha256": "2914b79f94dc58fbb3c99e68878a0052356afcaf853b7bc87638eacca0eb2fae"
     },
     {
       "path": "skills/netapp-pa-report/references/report-contract.md",
-      "bytes": 6618,
-      "sha256": "dfc37b06fcc33ed860f3fe83516d26a96b75b368feb712b170d448f62dd24ebe"
+      "bytes": 7232,
+      "sha256": "0cda7f11ba00427eea73bd9a4ca6edf5ed2dafa58ac185a43b6d90f21501dd3d"
     },
     {
       "path": "skills/netapp-pa-report/scripts/run.py",
@@ -181,8 +181,8 @@
     },
     {
       "path": "test_pa_workflow.py",
-      "bytes": 9706,
-      "sha256": "0751bca9fbd8439948c7aae01e71261f1a096ba78f1e7f38575a3d3c0aa0edd6"
+      "bytes": 12718,
+      "sha256": "a2bddebf065c384c441346a689064e76f63f485fd8f35579d0cd59ece1cc2e34"
     },
     {
       "path": "test_performance_compact.py",
@@ -226,8 +226,8 @@
     },
     {
       "path": "verify_performance_compact.py",
-      "bytes": 10883,
-      "sha256": "c131ffa65377b305d85e85cf46827ee3d6672ec9fe9f45b687a7e35aba9ec886"
+      "bytes": 12532,
+      "sha256": "063a3f7ae08ed9eab408f2945c637a1d8823b27a8ce54d7f62e1ec279e81016a"
     },
     {
       "path": "verify_performance_v2.py",

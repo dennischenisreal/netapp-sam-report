@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 from pa_runtime import node_executable
@@ -48,6 +49,21 @@ def sampling_month(batch):
     if any(n["requested_end_ms"] <= n["requested_start_ms"] for n in batch):
         raise ValueError("Invalid requested PA window")
     return months.pop()
+
+
+def delivery_metadata(model, batch):
+    sampling_month(batch)
+    start = min(n["requested_start_ms"] for n in batch)
+    end = max(n["requested_end_ms"] for n in batch)
+    date = datetime.fromtimestamp(end / 1000, TZ).strftime("%Y%m%d")
+    model.update(output_filename=f"PA_Report_{leaf(model['customer'])}_{date}.xlsx",
+                 sampling_date=date, sampling_date_rule="latest-requested-end-UTC+08:00",
+                 sampling_start_ms=start, sampling_end_ms=end)
+    stamp = lambda value: datetime.fromtimestamp(value / 1000, TZ).strftime("%Y-%m-%d %H:%M:%S")
+    model["info"][0:0] = [
+        ["文件日期", f"{date}；取本批PA请求采样结束时间的最晚日期（UTC+08:00），不是生成日期或压缩包文件名日期。"],
+        ["PA采样时间范围", f"{stamp(start)} 至 {stamp(end)}（UTC+08:00）；各节点可不同窗，逐节点完整时间见下方来源表，不代表期间连续采样。"],
+    ]
 
 
 def inventory(source):
@@ -138,23 +154,52 @@ def verified_package(directory):
     return model, target, verification
 
 
-def publish(directory, reports_root, run_manifest):
+def publish(directory, reports_root, run_manifest, replace=False):
     model, source, verification = verified_package(directory)
     site = leaf(model["customer"])
     destination = reports_root.resolve() / site / source.name
     if not destination.resolve().is_relative_to(reports_root.resolve()):
         raise ValueError("Publication target escapes configured report root")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    # Exclusive creation protects earlier samples, including simultaneous runs.
-    try:
-        with destination.open("xb") as output, source.open("rb") as content:
-            shutil.copyfileobj(content, output)
-    except FileExistsError:
-        raise ValueError(f"Report already exists; use a new batch label: {destination}") from None
+    prior_sha = None
+    if replace:
+        if destination.exists():
+            prior_sha = source_digest(destination)
+            backup = directory.parent / "replaced-report" / destination.name
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            with backup.open("xb") as output, destination.open("rb") as content:
+                shutil.copyfileobj(content, output)
+            if source_digest(backup) != prior_sha:
+                raise ValueError("Existing report changed during backup; refuse replacement")
+        pending = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=destination.parent, prefix=".pa-", suffix=".tmp",
+                                             delete=False) as output, source.open("rb") as content:
+                pending = Path(output.name)
+                shutil.copyfileobj(content, output)
+            if source_digest(pending) != verification["sha256"]:
+                raise ValueError("Staged publication hash mismatch")
+            if prior_sha is not None and source_digest(destination) != prior_sha:
+                raise ValueError("Existing report changed before replacement")
+            if prior_sha is None and destination.exists():
+                raise ValueError("A report appeared during publication; retry after review")
+            os.replace(pending, destination)
+        finally:
+            if pending is not None:
+                pending.unlink(missing_ok=True)
+    else:
+        # Exclusive creation protects different batches with the same date.
+        try:
+            with destination.open("xb") as output, source.open("rb") as content:
+                shutil.copyfileobj(content, output)
+        except FileExistsError:
+            raise ValueError(f"Report already exists; review and use --replace: {destination}") from None
     if source_digest(destination) != verification["sha256"]:
         raise ValueError(f"Publication hash mismatch: {destination}")
-    save(destination.with_suffix(".verification.json"), verification)
-    save(destination.with_suffix(".run.json"), run_manifest)
+    save(directory.parent / "publication.json", {
+        "published_report": str(destination), "sha256": verification["sha256"],
+        "batch_id": run_manifest.get("batch_id"), "replaced_sha256": prior_sha,
+    })
     return destination
 
 
@@ -172,6 +217,7 @@ def main():
     parser.add_argument("--config", type=Path, default=ROOT / "performance_config.json")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--publish", action="store_true", help="Copy a verified new batch to the configured report root")
+    parser.add_argument("--replace", action="store_true", help="Explicitly replace a same-date report after private backup")
     args = parser.parse_args()
     local = load(args.local_config) if args.local_config.exists() else {}
     if local.get("node"):
@@ -181,6 +227,8 @@ def main():
         return
     if not all((args.source, args.site, args.label)):
         parser.error("--source, --site and --label are required except with --doctor")
+    if args.replace and not args.publish:
+        parser.error("--replace requires --publish")
     leaf(args.site)
     leaf(args.label)
     if args.workers < 1 or args.workers > 4:
@@ -237,8 +285,8 @@ def main():
             save(network, {"ports": {}, "sources": []})
         prepare_compact(baseline, report, args.counter_cache, network, config)
         model = load(report / "report_model.json")
-        model.update(output_filename=f"PA_Report_{args.site}_{month}_{args.label}.xlsx",
-                     software_version=VERSION, batch_id=state["batch_id"], batch_label=args.label)
+        delivery_metadata(model, batch)
+        model.update(software_version=VERSION, batch_id=state["batch_id"], batch_label=args.label)
         save(report / "report_model.json", model)
         build(report, manage_export=True)
         verify(report, baseline)
@@ -255,7 +303,8 @@ def main():
                      verification=load(report / "verification_compact.json"))
         save(run / "run.json", state)
         if args.publish:
-            state["published_report"] = str(publish(report, Path(local["reports_root"]), state))
+            state["published_report"] = str(publish(report, Path(local["reports_root"]), state,
+                                                    replace=args.replace))
             save(run / "run.json", state)
         print("REPORT", state.get("published_report", str(report / model["output_filename"])), flush=True)
     except Exception as exc:

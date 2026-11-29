@@ -55,7 +55,11 @@ Copy `config/project.example.json` to ignored `project.local.json` for a new mac
 Runtime executables are machine-local settings, not source dependencies to upload.
 
 The driver refuses duplicate node windows, ambiguous node names, changed input
-archives during execution, existing run paths, and existing publication filenames.
+archives during execution, existing run paths, and existing publication filenames
+unless explicitly authorized with `--replace`. Formal output contains XLSX only;
+private run directories retain provenance and same-date replacement backups.
+A new label does not create a second date-identical formal filename. See the
+report contract for the PA-based filename date rule.
 It retains `run.json` with failure status when a stage fails.
 It records the actual code hashes and approved metric/model version.
 Explicit cache reuse trusts the original local decode; SHA checks do not prove that
@@ -71,5 +75,7 @@ threshold verification remain mandatory. `worker_status.json`, logs and
 `builder_result.json` distinguish controlled termination from failure.
 Legacy `build()` without this option retains its historical exit-1 accommodation
 and is not the approved driver's completion rule.
-Failure after copying to the formal output may leave an incomplete file or missing
-sidecar; investigate it and use a new label rather than claiming successful delivery.
+Failure during first-time copying to the formal output may leave an incomplete
+file; investigate it and use a new label rather than claiming successful delivery.
+Authorized replacements stage and hash-check a temporary file before atomic
+replacement. Private publication evidence is required; formal sidecars are not.

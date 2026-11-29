@@ -2,6 +2,7 @@
 
 import argparse
 import collections
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -29,6 +30,11 @@ def duration_check(rows, threshold):
         maximum = max(maximum, run)
         end = r["b"]
     return total / 60, maximum / 60
+
+
+def same_timestamp(actual, expected):
+    """Excel date serials can lose one millisecond during export/readback."""
+    return isinstance(actual, datetime) and abs((actual - expected).total_seconds()) <= .0011
 
 
 def verify_native_thresholds(model, old, baseline):
@@ -79,6 +85,26 @@ def verify(directory, baseline):
     formulas = openpyxl.load_workbook(target, data_only=False)
     expected = [s["name"] for s in model["sheets"] + model["analysis_sheets"]] + ["指标说明"]
     assert values.sheetnames == expected and len(expected) == 9
+    source_timestamps_checked = 0
+    if model.get("sampling_date"):
+        tz = timezone(timedelta(hours=8))
+        pa = [s for s in model["sources"] if s["type"] == "PA"]
+        start, end = min(s["start"] for s in pa), max(s["end"] for s in pa)
+        date = datetime.fromtimestamp(end / 1000, tz).strftime("%Y%m%d")
+        assert model["sampling_date"] == date
+        assert model["sampling_start_ms"] == start and model["sampling_end_ms"] == end
+        assert model["output_filename"] == f"PA_Report_{model['customer']}_{date}.xlsx"
+        notes = values["指标说明"]
+        for index, item in enumerate(model["info"], 5):
+            assert [notes.cell(index, c).value for c in (1, 2)] == item
+        for index, source in enumerate(model["sources"], len(model["info"]) + 8):
+            assert [notes.cell(index, c).value for c in (1, 2, 3, 6)] == [
+                source["type"], source["file"], source["node"], source["sha256"]]
+            for col, key in ((4, "start"), (5, "end")):
+                expected_time = datetime.fromtimestamp(source[key] / 1000, tz).replace(tzinfo=None)
+                assert same_timestamp(notes.cell(index, col).value, expected_time)
+                assert notes.cell(index, col).number_format == "yyyy-mm-dd hh:mm:ss"
+                source_timestamps_checked += 1
     checked, baseline_checked = 0, 0
     table_counts = collections.Counter()
     for definition in model["sheets"] + model["analysis_sheets"] + model["sections"]:
@@ -182,6 +208,7 @@ def verify(directory, baseline):
                                        for s in model["sheets"] if s["name"] == "FlexGroup" for r in s["rows"]),
         "hotspot_ranking_rows": len(hotspots["rows"]),
         "native_duration_values_recomputed": threshold_checked,
+        "source_timestamps_checked": source_timestamps_checked,
         "formula_errors": 0,
     }
     values.close()

@@ -23,6 +23,14 @@ custom thresholds require coordinated analysis/header/verifier changes and revie
 
 ## Units And Timing
 
+- Formal filenames are `PA_Report_<Site>_<YYYYMMDD>.xlsx`; use the latest
+  requested PA sampling end date in UTC+08:00, not generation time or archive
+  filename. A cross-day/multi-window batch must state the date rule, total
+  requested range and per-node second-resolution timestamps in 指标说明.
+  This range is not continuous coverage. Formal directories contain reports
+  only, with run manifests, previews, verification and backups retained privately.
+  Different dates remain distinct; same-date replacement requires explicit
+  authorization and a private backup. Do not silently delete other periods.
 - IO means throughput in MiB/s, not operation count. Link speed is decimal Gb/s.
 - CPU P95 and latency P95 describe time-weighted native interval means, not single-request P95.
 - Latency is cumulative latency delta / matching operation delta, converted to ms as supported by metadata. Volume WAFL latency is not client end-to-end latency.

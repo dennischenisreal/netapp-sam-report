@@ -84,3 +84,31 @@ the ASUP network mapping afresh. They are not independent PA re-decoding or
 vendor calibration. Configuration snapshots do not identify historical LIF
 traffic; shared-port PA throughput cannot be separated by purpose.
 Customer evidence and exact run identities remain private.
+
+## Date-Based Output Validation (2026-11-27)
+
+PA 0.2.1 changes delivery naming and provenance placement, not numerical metrics.
+
+- 104 tests passed in the canonical project, including latest PA end-date naming,
+  explicit replacement/private backup, locked replacement failure and Excel
+  timestamp precision. Source privacy and Skill structure passed.
+- A new private two-node smoke run passed without publication. The updated notes
+  and source-window previews were inspected, including second-resolution dates.
+- Four requested Site reports (62 nodes) passed the approved driver and publication
+  hash checks. They retain nine sheets, with 136,557 model-cell checks, 28,276
+  unchanged baseline metric checks, 6,018 native-duration recomputations and 248
+  source timestamp checks; no formula errors were found.
+- Filenames use the latest requested PA end date in UTC+08:00. Notes explicitly
+  distinguish batch range from continuous coverage and retain per-node windows.
+  Excel serial round-trip precision is checked within 1.1 milliseconds; a drift
+  of two milliseconds or one second is rejected by synthetic tests.
+- New publication writes only XLSX to the formal directory. Private publication
+  manifests preserve hashes and replacement provenance. Removal of pre-existing
+  outputs is a separately authorized, exact-path operation; open workbook locks
+  must be released by the user, never bypassed by terminating Excel.
+- SAM's existing isolated runtime passed all 38 regression tests unchanged.
+
+The runs reused explicitly trusted PA/native and focused-counter caches with
+fresh source SHA/identity checks, and parsed ASUP mappings afresh. They are not
+independent re-decoding or same-window vendor calibration. Customer evidence,
+private cleanup/replacement backups and run identities remain local.

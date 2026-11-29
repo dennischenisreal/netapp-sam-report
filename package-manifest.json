@@ -8,8 +8,8 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "91eb3a2cdd04187e8f63b7a336ed9e5c240edb2fe491119b558e19f99ddc0798",
-      "bytes": 835
+      "sha256": "0b75409b5c09d2ef46ad9b0e3e355248b01cfaf082a8db7e27c6489c9140a270",
+      "bytes": 886
     },
     {
       "path": "AGENTS.md",
@@ -18,8 +18,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "aba413f0fb9c93ca2d4f58e8227ece00404bfe4aa657f500ce12e4f6f74853fd",
-      "bytes": 3094
+      "sha256": "70435567dda11a4adc88e260b5bdc5943887c0d0d3293606343e35b722a0952c",
+      "bytes": 3395
     },
     {
       "path": "config/customer-profiles.example.json",
@@ -47,9 +47,14 @@
       "bytes": 150974
     },
     {
+      "path": "distribution/pa/netapp-pa-report-0.2.1-source.zip",
+      "sha256": "6c419a1b5c3eb65da950e85ae8cfb323a64605e5cc19771d1bc9c54ba28b9ab2",
+      "bytes": 154780
+    },
+    {
       "path": "distribution/pa/SHA256SUMS.txt",
-      "sha256": "c9ee9870d4ba1c37edd49efd529fae290566c90e3b9399979cf2bc70e034864d",
-      "bytes": 202
+      "sha256": "246aa660c09f2f02927b1e46168753d48b58b4e77336316534eaaf1de8b41427",
+      "bytes": 303
     },
     {
       "path": "distribution/SHA256SUMS.txt",
@@ -88,8 +93,8 @@
     },
     {
       "path": "docs/pa-report.md",
-      "sha256": "492531142b9e4e1ac8d87982f56cba735145e696e943d5e456de2f7bd4acaf7a",
-      "bytes": 6441
+      "sha256": "aca966e6a7da5f36c00008826d02b1f60ad40a44719f509d8610d16f6653efd0",
+      "bytes": 7761
     },
     {
       "path": "docs/project-context.md",
@@ -108,8 +113,8 @@
     },
     {
       "path": "docs/report-catalog.md",
-      "sha256": "825fd1c9eb861c09f0a817264829f308b8949bed72f31e89573d350e789856df",
-      "bytes": 3973
+      "sha256": "10d883f1153de6c59074622a9d43bf0cff5611e2e4a4bde1da9bd0d56d14fadb",
+      "bytes": 3994
     },
     {
       "path": "docs/requirements.md",
@@ -173,13 +178,13 @@
     },
     {
       "path": "packages/pa/build_performance_workbook.mjs",
-      "sha256": "8498db86e0fef0329a1a8b1c366a12892474ea15734144220d74bc237bcd8bbe",
-      "bytes": 21466
+      "sha256": "d5b860a383fcaf3c70baeea3d89d561b6306b9b58e98e80d650640d6f544e9a8",
+      "bytes": 21593
     },
     {
       "path": "packages/pa/CHANGELOG.md",
-      "sha256": "233d71e30f44860be7d354cb28f9140b996cf51d36c422879b6af3e14606bd4a",
-      "bytes": 1877
+      "sha256": "47aa7eba08864e458f667a250473d2e4ed90d5d49d77d75f0f20750d5c276897",
+      "bytes": 2487
     },
     {
       "path": "packages/pa/config/project.example.json",
@@ -188,7 +193,7 @@
     },
     {
       "path": "packages/pa/docs/github-sync-plan.md",
-      "sha256": "3f633071e99058ecf67a4bbd7bcf30251e6489207afba4c4d043615863c6b71c",
+      "sha256": "d256131b541227d8a1c1ef08f0ed5a157e52280d235cb3fc88994d97155aa682",
       "bytes": 4403
     },
     {
@@ -198,8 +203,8 @@
     },
     {
       "path": "packages/pa/docs/validation.md",
-      "sha256": "a145e92724d021f0fbb1372ce7ed44c44165b359a2ef9a267a1ee8eb03050bdd",
-      "bytes": 5183
+      "sha256": "8a78e654f4055a7ef521ae38271832dfa30eb229bf2925c1656f975d5bd67078",
+      "bytes": 6997
     },
     {
       "path": "packages/pa/pa_asup_network.py",
@@ -263,8 +268,8 @@
     },
     {
       "path": "packages/pa/README.md",
-      "sha256": "b129b651f65a3a22ae7ffe6437d8a01f1d1241f34e1a93d128fef6eb7762b6b2",
-      "bytes": 4656
+      "sha256": "7bd2e0f1ee2367b40e696bb3eaebf8d8447f6b424ca0ea61b7510f0108668134",
+      "bytes": 5044
     },
     {
       "path": "packages/pa/requirements.txt",
@@ -273,8 +278,8 @@
     },
     {
       "path": "packages/pa/run_pa_report.py",
-      "sha256": "e155fe5867838d24dd7dda5ac758a969b7a0fbf4d831b785f8ed4e34d27ff5b7",
-      "bytes": 13358
+      "sha256": "8f78342314fd082c0f7d495f8062411a318b22aa41a22b83394d1d8a67c43b71",
+      "bytes": 16160
     },
     {
       "path": "packages/pa/run_performance_v2.py",
@@ -288,13 +293,13 @@
     },
     {
       "path": "packages/pa/skills/netapp-pa-report/references/maintenance.md",
-      "sha256": "51bd44ca7aa9bc9ae0f7a5e9e809c1ec055c614309ee91cbc7867b767f0a1dbd",
-      "bytes": 4733
+      "sha256": "2914b79f94dc58fbb3c99e68878a0052356afcaf853b7bc87638eacca0eb2fae",
+      "bytes": 5169
     },
     {
       "path": "packages/pa/skills/netapp-pa-report/references/report-contract.md",
-      "sha256": "dfc37b06fcc33ed860f3fe83516d26a96b75b368feb712b170d448f62dd24ebe",
-      "bytes": 6618
+      "sha256": "0cda7f11ba00427eea73bd9a4ca6edf5ed2dafa58ac185a43b6d90f21501dd3d",
+      "bytes": 7232
     },
     {
       "path": "packages/pa/skills/netapp-pa-report/scripts/run.py",
@@ -303,13 +308,13 @@
     },
     {
       "path": "packages/pa/skills/netapp-pa-report/SKILL.md",
-      "sha256": "c2e110115784e9c7fcb2178e2f3452322c690b44fe8b02a43f30b4ff72836565",
-      "bytes": 4031
+      "sha256": "f2dfdb60e525c8cb1da80d75b07e9273859e839444e736fc7d23e5e7b2f8302f",
+      "bytes": 4687
     },
     {
       "path": "packages/pa/source-inventory.json",
-      "sha256": "75df99619678e228e2879fd2fb632ba6b0acd981daf9069830b88d48e67f05fa",
-      "bytes": 7560
+      "sha256": "c9003fae385f2c6998778ceedde73898b5832ca20b8d81e6a1a14c87cc343a91",
+      "bytes": 7561
     },
     {
       "path": "packages/pa/test_pa_asup_network.py",
@@ -328,8 +333,8 @@
     },
     {
       "path": "packages/pa/test_pa_workflow.py",
-      "sha256": "0751bca9fbd8439948c7aae01e71261f1a096ba78f1e7f38575a3d3c0aa0edd6",
-      "bytes": 9706
+      "sha256": "a2bddebf065c384c441346a689064e76f63f485fd8f35579d0cd59ece1cc2e34",
+      "bytes": 12718
     },
     {
       "path": "packages/pa/test_performance_compact.py",
@@ -373,8 +378,8 @@
     },
     {
       "path": "packages/pa/verify_performance_compact.py",
-      "sha256": "c131ffa65377b305d85e85cf46827ee3d6672ec9fe9f45b687a7e35aba9ec886",
-      "bytes": 10883
+      "sha256": "063a3f7ae08ed9eab408f2945c637a1d8823b27a8ce54d7f62e1ec279e81016a",
+      "bytes": 12532
     },
     {
       "path": "packages/pa/verify_performance_v2.py",
@@ -388,7 +393,7 @@
     },
     {
       "path": "packages/pa/VERSION",
-      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
+      "sha256": "71015c979ccb0fc8a0be7ca0ae83046ab045cdc2c8faa09fb2f0f7e440f9b4a6",
       "bytes": 6
     },
     {
@@ -398,8 +403,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "aade14328d59d274be6715c55923835b5aaec6f0aa33aa6d84f699cef1d759c4",
-      "bytes": 8565
+      "sha256": "a3c0fe824c18f1ad2ae8d3fde614dedd453e18ff3e130ae7cd2c0eb35623488b",
+      "bytes": 8587
     },
     {
       "path": "requirements.in",
