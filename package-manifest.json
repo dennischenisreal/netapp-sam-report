@@ -18,8 +18,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "0d507d0221ae01cebd98d91f24f3b5847ceafa9f8fc8381f27d2914df466dec2",
-      "bytes": 2739
+      "sha256": "c63ab31748c57375bc1a50b1d41bf902693e4bfb767d0c88bf2d6dcdae36430a",
+      "bytes": 2897
     },
     {
       "path": "config/customer-profiles.example.json",
@@ -408,7 +408,7 @@
     },
     {
       "path": "source-manifest.json",
-      "sha256": "d92b90a9812a8da9fef1da0f0b863412396f2d796db8d868e113262518c54454",
+      "sha256": "c7b58c0cbdff85f2fbcc23f43129092c3d484b92bf357124208e8fee43a830f5",
       "bytes": 15017
     },
     {
@@ -668,8 +668,8 @@
     },
     {
       "path": "src/NetApp-SAM-Report/SKILL.md",
-      "sha256": "402b235438e4309b27d5fd7716712d0fefbcff1109cf28b4d8085d7b542c7069",
-      "bytes": 1476
+      "sha256": "3a0fcb9776aae32dd011a6a66272a077b6deed1783a0a8a4ebfb96d1847da6af",
+      "bytes": 2142
     },
     {
       "path": "tests/test_acceptance_support.py",
