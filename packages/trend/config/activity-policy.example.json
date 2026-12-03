@@ -1,0 +1,8 @@
+{
+  "approved": false,
+  "min_iops": 100,
+  "min_throughput_mib_s": 1,
+  "latency_ms": 10,
+  "logic": "iops_or_throughput",
+  "require_aligned_windows": true
+}

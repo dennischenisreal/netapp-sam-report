@@ -1,0 +1,4 @@
+interface:
+  display_name: "PA Trend Report"
+  short_description: "生成多站点 PA 离线趋势首页、单批数值和同指标跨站视图"
+  default_prompt: "使用 $netapp-performance-trend-report 核对新增 PA 批次并更新多站点离线趋势报告，保留实际采样窗和比较限制。"

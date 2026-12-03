@@ -1,0 +1,4 @@
+interface:
+  display_name: "Trend Report"
+  short_description: "一键生成容量、设备盘点、Case 和 PA 性能的多站点 HTML 与 Excel 报告"
+  default_prompt: "使用 $trend-report 核对最新 SAM 和 PA 工作簿，并生成新的客户趋势报告。"
