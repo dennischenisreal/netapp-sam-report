@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 接入 Trend Report 源码候选 `packages/trend`。统一生成四章离线 HTML、Excel 和分享 ZIP。加入 SAM 输入复制与读取异常检查、硬件 EOS 复核，以及虚构 SAM/PA 四章交付测试。
+
 - SAM 主 Skill 说明加入正式报告只交付 Excel 的流程。运行和覆盖记录保存在本地工作目录，验收后的 Excel 按站点归档。
 
 - 接入独立 PA 0.1.1 源码安装候选：packages/pa、九页性能报告口径、完整源码 ZIP 和校验和、中文安装说明、虚构样板及安全镜像工具。SAM 源码/入口和原分发 ZIP 保持不变；Trend 联合容量/配置/性能分析仍为后续计划，不将已有容量趋势冒称为统一 Trend。此次仅接入分支，不创建稳定 Release。

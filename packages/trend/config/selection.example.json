@@ -1,0 +1,7 @@
+{
+  "selection_version": "1.0",
+  "samples": [
+    {"site": "EXAMPLE-SITE", "period": "202401", "batch_id": "EXAMPLE-BATCH-1", "revision": 1},
+    {"site": "EXAMPLE-SITE", "period": "202402", "batch_id": "EXAMPLE-BATCH-1", "revision": 1}
+  ]
+}

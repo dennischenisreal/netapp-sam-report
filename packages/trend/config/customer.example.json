@@ -1,0 +1,11 @@
+{
+  "sam_root": "../.local/inputs/sam",
+  "sam_code": "../sam_engine",
+  "hardware_eos_reference": null,
+  "pa_project_config": "project.local.json",
+  "pa_catalog": "inputs.local.json",
+  "echarts_package": "../.local/echarts-5.4.3/package",
+  "sites": [
+    {"site": "EXAMPLE-SITE", "sam": "EXAMPLE-SITE", "pa": "EXAMPLE-SITE"}
+  ]
+}

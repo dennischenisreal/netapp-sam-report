@@ -1,0 +1,15 @@
+{
+  "catalog_version": "1.0",
+  "entries": [
+    {
+      "entry_id": "example-site-202611-r1",
+      "site": "EXAMPLE-SITE",
+      "period": "202611",
+      "batch_id": "sample-window-a",
+      "revision": 1,
+      "path": "D:/Private/PA-Reports/EXAMPLE-SITE/PA_Report_EXAMPLE-SITE_202611.xlsx",
+      "expected_sha256": "REPLACE_WITH_ACTUAL_SHA256"
+    }
+  ],
+  "selected_entries": ["example-site-202611-r1"]
+}
