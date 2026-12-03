@@ -18,13 +18,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "c3a6b7a176fceb2784e5e82a06171f2031d1dbafc539262da7eaeb8a41aa0c38",
-      "bytes": 3289
+      "sha256": "5da41c3e9d8487cb2e533d8b52644c8edeef0f01c83a08c22aec3afca6f28c96",
+      "bytes": 3458
     },
     {
       "path": "README.md",
-      "sha256": "0ee193e88a3b70e962af536ba2d8799eadd1d70b1a441afd7a56e02fda632cc5",
-      "bytes": 3411
+      "sha256": "c9dad840d43b5132b4e2d581ef39ed64d55ca0cbd9e6c4e4d277956631a76e36",
+      "bytes": 3533
     },
     {
       "path": "config/customer-profiles.example.json",
@@ -48,8 +48,8 @@
     },
     {
       "path": "distribution/pa/SHA256SUMS.txt",
-      "sha256": "14d3bb7462ebe3c4e1a9678d36531e069ef3c154278916dd40f8e7036db2880e",
-      "bytes": 198
+      "sha256": "5157f4f3fcd8a858e244918fe092d1fee283bbbf2d13fe1eceebfa8392a76913",
+      "bytes": 196
     },
     {
       "path": "distribution/pa/netapp-pa-report-0.1.1-source.zip",
@@ -58,18 +58,18 @@
     },
     {
       "path": "distribution/pa/netapp-pa-report-portable.zip",
-      "sha256": "13c99c45e4d753664767006385aa9493fca18531af8feacaa44c6785fb5ead6a",
-      "bytes": 144196
+      "sha256": "c4c22967548ca742a3c18dd2f44d6e55ff17f5628c6c9ad57cd849dd28836ec8",
+      "bytes": 146882
     },
     {
       "path": "distribution/trend/SHA256SUMS.txt",
-      "sha256": "63aaccc15fc9fa66189cdcb0d3529a45b529146000dcedb13c45b889b59099c5",
-      "bytes": 100
+      "sha256": "8e5305d28a10532110080d1ff42f05fab1aff67be0579cefb82276e692e2e79a",
+      "bytes": 99
     },
     {
       "path": "distribution/trend/netapp-trend-report-portable.zip",
-      "sha256": "74688a12bc2347c676acf8ef0ee5f636e28fdc78727f9b3b07763de7a8f0f05c",
-      "bytes": 180668
+      "sha256": "9b058e8175668f10946280e84a0a7f6d570fb7c98daf3ebcf9cbbea56d731ca0",
+      "bytes": 183369
     },
     {
       "path": "docs/Skill中文安装与使用指南.md",
@@ -93,8 +93,8 @@
     },
     {
       "path": "docs/install-zh.md",
-      "sha256": "d1c49a58ca39e990782152457843b63cbfd1ee1faa11cb465da5e6f57c2602b7",
-      "bytes": 5921
+      "sha256": "93cb786cc57d9aae4e0552f4130e1feb9f27ee67dc323ab8d1e27fbb15569037",
+      "bytes": 5307
     },
     {
       "path": "docs/maintenance-boundary.md",
@@ -128,8 +128,8 @@
     },
     {
       "path": "docs/report-catalog.md",
-      "sha256": "6f2b8615f33243d347da3470f5fbcfb577c2af6c89c3dd469bf212de23c54156",
-      "bytes": 2260
+      "sha256": "e04296efce71ba66ba0bed1a59abad20634df14540c2327265a4ec9a1083ab9a",
+      "bytes": 2825
     },
     {
       "path": "docs/requirements.md",
@@ -727,14 +727,19 @@
       "bytes": 177
     },
     {
+      "path": "packaging/prepare_report_skill.py",
+      "sha256": "2f730ed6c70a6d62aeb2bef65cd7a32c63e06ff09fb837ecd62881f5ed7cf750",
+      "bytes": 6366
+    },
+    {
       "path": "packaging/skills/netapp-pa-report-portable/SKILL.md",
-      "sha256": "37fd0c0f01b8b8d76605e56563cad85ae29a5b188168e4d5bf798a2ff0e0e06d",
-      "bytes": 1511
+      "sha256": "b654e28d51b5f2b00cc0d7094a5b3103a4d1461419eff6d849cc59272085bf61",
+      "bytes": 1643
     },
     {
       "path": "packaging/skills/netapp-trend-report-portable/SKILL.md",
-      "sha256": "c05466b170f0e248373e6534a70fc2b4823b9c13090b0d3a4ed32814ff392164",
-      "bytes": 1527
+      "sha256": "4ed3bf9678efcd3dac91a19dbf16f36e017b6e5211cfb746aeb3dee2d8f3e77a",
+      "bytes": 1684
     },
     {
       "path": "packaging/templates/isolation_guard.py",
@@ -1068,8 +1073,8 @@
     },
     {
       "path": "tools/package_report_skills.py",
-      "sha256": "538271d7bef5147eef5167f14f14a7b4136c8877b7c75ca1e8bf99ee8a9c75c6",
-      "bytes": 2691
+      "sha256": "6c3be1b9917b9247d5e3222174987ced52a494faf9a74653ce8d74d4f68ecb29",
+      "bytes": 2790
     },
     {
       "path": "tools/project_settings.py",

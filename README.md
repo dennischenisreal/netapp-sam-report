@@ -14,7 +14,7 @@
 
 1. 下载表中的 **Skill ZIP**，核对 [SAM SHA-256](distribution/SHA256SUMS.txt)、[PA SHA-256](distribution/pa/SHA256SUMS.txt) 或 [Trend SHA-256](distribution/trend/SHA256SUMS.txt)。GitHub 的 **Code → Download ZIP** 提供维护用的完整仓库源码。
 2. 按 [安装与首次运行](docs/install-zh.md) 把完整 Skill 文件夹导入 Codex、WorkBuddy 或 TRAE，再按对应步骤准备本机依赖。
-3. 在新对话里指定 Skill 和本地输入路径。首次使用可以先看 [SAM 虚构样板](examples/SAM报告样板.md)，或按安装指南运行趋势合成演示。
+3. 在新对话里指定 Skill 和本地输入路径。PA 和 Trend 分发包提供 `prepare.py`。想先看效果时，在 Trend 解压目录运行 `python prepare.py --demo demo-01`，首次联网准备依赖后会生成离线演示。SAM 可先看 [虚构样板](examples/SAM报告样板.md)。
 
 > 用 netapp-trend-report-portable，读取这两个目录的历史 SAM 和 PA Excel，按站点生成离线趋势报告。给我首页、分享 ZIP 和数据缺口。
 

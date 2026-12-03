@@ -12,7 +12,10 @@ from acceptance_support import PROJECT, checked_path, digest
 def archive_payload(report, inventory):
     name = f"netapp-{report}-report-portable"
     prefix = f"packages/{report}/"
-    payload = {"SKILL.md": (PROJECT / "packaging/skills" / name / "SKILL.md").read_bytes()}
+    payload = {
+        "SKILL.md": (PROJECT / "packaging/skills" / name / "SKILL.md").read_bytes(),
+        "prepare.py": (PROJECT / "packaging/prepare_report_skill.py").read_bytes(),
+    }
     for entry in inventory:
         path = entry["path"]
         if not path.startswith(prefix):

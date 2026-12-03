@@ -29,16 +29,11 @@ Expand-Archive "D:/Downloads/netapp-trend-report-portable.zip" ".agents/skills/n
 
 需要 Python、7-Zip、Node.js 和本机有权使用的 `@oai/artifact-tool`。组件由使用者自己的运行环境提供，PA 包不含该组件。7-Zip 可通过 `PA_7ZIP` 指向实际可执行文件。
 
-以下命令从解压后的 PA Skill 目录执行。若已具备可用的 `runtime/node_modules`，直接执行依赖检查。示例中的 Windows 目录联接用于已有 Codex 依赖的环境，也可把 `$paModules` 改为其他获准使用的兼容依赖目录。
+以下命令从解压后的 PA Skill 目录执行。首次运行会在 `runtime/.local/venv` 创建独立 Python 环境，连接本机已有的 Codex Artifact Tool，再检查 Python、Node.js 和 7-Zip。在已有其他兼容依赖目录时，可加 `--artifact-modules "D:/Runtime/node_modules"`。
 
 ```powershell
-python -m pip install -r runtime/requirements.txt
-$paModules = Join-Path $env:USERPROFILE ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules"
-if (-not (Test-Path "runtime/node_modules") -and (Test-Path (Join-Path $paModules "@oai/artifact-tool"))) {
-    New-Item -ItemType Junction -Path "runtime/node_modules" -Target $paModules
-}
-python -X utf8 -B runtime/run_pa_report.py --doctor
-python -X utf8 -B runtime/run_pa_report.py --source "D:/Private/PA/Site-A/Batch-01" --site "Site-A" --label "Batch-01" --work-root "D:/Private/PA-Runs"
+python -X utf8 -B prepare.py
+& "./runtime/.local/venv/Scripts/python.exe" -X utf8 -B runtime/run_pa_report.py --source "D:/Private/PA/Site-A/Batch-01" --site "Site-A" --label "Batch-01" --work-root "D:/Private/PA-Runs"
 ```
 
 没有 Artifact Tool 的机器可以导入说明，但当前 PA Excel 生成会在依赖检查处停止。Agent 可依据 `--doctor` 的具体输出定位缺项。首次获得验证版后，按需复制 `runtime/config/project.example.json` 为 `project.local.json`、填写 `reports_root`，并在适用的运行加 `--publish`。有同期 ASUP 时加 `--asup`。每次新运行使用唯一标签。
@@ -47,27 +42,19 @@ python -X utf8 -B runtime/run_pa_report.py --source "D:/Private/PA/Site-A/Batch-
 
 ## Trend 报告
 
-在解压后的 Trend Skill 目录执行以下命令。建议在独立 Python 虚拟环境中安装依赖。首次准备 ECharts 需要联网获取 npm 压缩包，后续生成与浏览走本地文件。
+在解压后的 Trend Skill 目录执行：
 
 ```powershell
-python -m pip install -r runtime/requirements.txt
-New-Item -ItemType Directory -Force runtime/.local/echarts-5.4.3
-npm pack echarts@5.4.3 --pack-destination runtime/.local/echarts-5.4.3
-tar -xf runtime/.local/echarts-5.4.3/echarts-5.4.3.tgz -C runtime/.local/echarts-5.4.3
-python -X utf8 -B runtime/trend.py doctor
+python -X utf8 -B prepare.py --demo demo-01
 ```
 
-可以先跑纯虚构的双期演示。把 `demo-01` 换成新的运行 ID 后再重复试用。生成的 `runtime/outputs/demo-01/index.html` 可直接用浏览器打开。
-
-```powershell
-python -X utf8 -B runtime/tools/verify_customer.py --sam-code runtime/sam_engine --echarts-package runtime/.local/echarts-5.4.3/package --run-id demo-01
-```
+首次运行会创建独立 Python 环境，从 npm 注册表下载并核对 ECharts 5.4.3，以及生成虚构的两期报告。打开 `runtime/outputs/demo-01/index.html` 查看离线演示，另有同名分享 ZIP。使用本地 ECharts 归档时加 `--echarts-archive "D:/Downloads/echarts-5.4.3.tgz"`。重新演示时用新运行 ID。只准备正式运行的依赖时可省略 `--demo`。
 
 正式运行时：
 
 1. 按站点放置 SAM 历史 Excel，例如 `D:/Private/SAM/Site-A/SAM_20261101.xlsx`。保留文件日期和原始工作表。
 2. 在 `runtime/config/` 下分别从 `customer.example.json`、`project.example.json`、`inputs.example.json` 复制成对应的 `*.local.json`。填写 SAM 根目录 `sam_root` 与 `sites` 对应关系。包内已有示例指向的 SAM 兼容引擎。
-3. 执行 `python -X utf8 -B runtime/trend.py discover --root "D:/Private/PA-Reports"` 取得路径和 SHA-256。阅读工作簿的采样说明，在 `inputs.local.json` 中填入实际站点、采样月、批次、修订、路径和哈希，把需要的条目 ID 放入 `selected_entries`。
-4. 运行 `python -X utf8 -B runtime/trend.py customer --settings runtime/config/customer.local.json --run-id site-a-202612 --as-of 2026-12-03`。检查四个章节的数据覆盖和下载链接。分享时使用 `runtime/outputs/site-a-202612.zip`，接收者解压后打开 `index.html`。
+3. 执行 `& "./runtime/.local/venv/Scripts/python.exe" -X utf8 -B runtime/trend.py discover --root "D:/Private/PA-Reports"` 取得路径和 SHA-256。阅读工作簿的采样说明，在 `inputs.local.json` 中填入实际站点、采样月、批次、修订、路径和哈希，把需要的条目 ID 放入 `selected_entries`。
+4. 运行 `& "./runtime/.local/venv/Scripts/python.exe" -X utf8 -B runtime/trend.py customer --settings runtime/config/customer.local.json --run-id site-a-202612 --as-of 2026-12-03`。检查四个章节的数据覆盖和下载链接。分享时使用 `runtime/outputs/site-a-202612.zip`，接收者解压后打开 `index.html`。
 
 把真实 ASUP、PA、客户规则、知识库和输出留在私有位置，避免放入公开仓库。若 Agent 只发现 Skill 名称却找不到入口脚本，按上面的目录方式重新导入完整包。
