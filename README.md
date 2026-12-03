@@ -1,109 +1,38 @@
-# NetApp Report Skills — 存储巡检、性能与趋势分析
+# NetApp Report Skills
 
-把 NetApp ONTAP AutoSupport（ASUP）日志转成直观的 Excel SAM 报告，方便存储管理员检查容量、配置、固件、告警和最佳实践。无需连接生产存储；本项目不执行存储配置变更，也不会实际转换 FlexGroup。
+用本地 NetApp ONTAP 日志生成巡检和性能 Excel，再把多期 Excel 汇总成可以离线打开的趋势报告。适合存储运维工程师按站点做巡检、性能采样和趋势复盘。
 
-本仓库按 **SAM Report、PA Report、Trend Report** 三个独立 Skill 管理。SAM 保留原有源码和分发包；PA 以独立源码安装候选包接入；Trend 后续整合历史容量、配置和性能分析。各自安装、版本和验证，不要求一次更新全部 Skill。仓库地址保留 `netapp-sam-report`，不移动现有 SAM 入口。
+| 你手上的文件 | 选用 Skill | 得到的报告 | 下载 |
+| --- | --- | --- | --- |
+| ONTAP ASUP `.7z`，以及适用的知识库 | `netapp-sam-report-portable` | 配置、容量、固件、网络/EMS、Case 和最佳实践巡检 Excel，完整来源时 25 个工作表 | [SAM Skill ZIP](distribution/netapp-sam-report-portable.zip?raw=true) |
+| 同站点、同批次的 Performance Archive `.7z` | `netapp-pa-report-portable` | 九页性能 Excel，覆盖节点、卷、网络、协议和 FabricPool，可用同期 ASUP 补充端口角色 | [PA Skill ZIP](distribution/pa/netapp-pa-report-portable.zip?raw=true) |
+| 已生成的多期 SAM 和 PA Excel | `netapp-trend-report-portable` | 容量、性能、设备盘点、Case 四章的离线 HTML，分章 Excel 与分享 ZIP | [Trend Skill ZIP](distribution/trend/netapp-trend-report-portable.zip?raw=true) |
 
-## 报告与 Skill 导航
+三个 Skill 可独立使用。手上已有历史 Excel 时，可直接安装 Trend。趋势报告按实际采样日期与可比范围展示，只有一期时可作为基线。
 
-| 报告 | 主要用途 | 输入 | 当前状态 |
-|---|---|---|---|
-| **SAM Report** | 配置巡检、容量、固件、Case、网络事件和最佳实践 | 离线 ASUP 日志及本地知识库 | 已提供可下载的分发候选包 |
-| **PA Report** | Node/Aggr/Volume/FlexGroup/端口性能、热点卷、协议和 FabricPool | 离线 Performance Archive，可选 ASUP 端口配置 | [0.1.1 源码安装候选](docs/pa-report.md)，独立九页报告 |
-| **Trend Report** | 容量、性能、设备盘点与 Case | 历史 SAM 与 PA 工作簿 | [源码候选与使用指南](packages/trend)，输出离线 HTML、各章 Excel 和分享 ZIP |
+## 第一次使用
 
-详细规划见 [多报告接入规范](docs/report-catalog.md)。PA 的完整源码位于 [packages/pa](packages/pa)，下载与安装见 [PA 中文指南](docs/pa-report.md)，示例见 [PA 虚构样板](examples/PA报告样板.md)。下面 SAM 功能和安装说明仍只针对 SAM，不会安装 PA 或 Trend。
+1. 下载表中的 **Skill ZIP**，核对 [SAM SHA-256](distribution/SHA256SUMS.txt)、[PA SHA-256](distribution/pa/SHA256SUMS.txt) 或 [Trend SHA-256](distribution/trend/SHA256SUMS.txt)。GitHub 的 **Code → Download ZIP** 提供维护用的完整仓库源码。
+2. 按 [安装与首次运行](docs/install-zh.md) 把完整 Skill 文件夹导入 Codex、WorkBuddy 或 TRAE，再按对应步骤准备本机依赖。
+3. 在新对话里指定 Skill 和本地输入路径。首次使用可以先看 [SAM 虚构样板](examples/SAM报告样板.md)，或按安装指南运行趋势合成演示。
 
-## 报告效果预览
+> 用 netapp-trend-report-portable，读取这两个目录的历史 SAM 和 PA Excel，按站点生成离线趋势报告。给我首页、分享 ZIP 和数据缺口。
 
-以下为**人工构造的虚构样板**，用于说明表格字段，不是客户数据、真实报告截图或本次运行结果。实际 Excel 包含更多字段与工作表。
+### 使用环境
 
-**Volume List · 容量与配置**
+| 报告 | 首次运行需要 |
+| --- | --- |
+| SAM | Windows 验证环境、Python 3.14、7-Zip、按照约定准备的本地知识库和客户规则 |
+| PA | Python、7-Zip、Node.js，以及可用的 `@oai/artifact-tool`。已验证 Codex 本机提供该组件的环境；WorkBuddy 和 TRAE 使用 PA 时也要能调用同样的本机运行依赖 |
+| Trend | Python 3.11+、本地 ECharts 5.4.3 和已准备的 SAM/PA 工作簿及站点配置 |
 
-| Cluster Name | Volume Name | SVM名字 | Volume Size (TB) | Available Size (TB) | Used Size (TB) | Used Percentage |
-|:---:|:---:|:---:|---:|---:|---:|---:|
-| DEMO-CLUSTER | DEMO-DATA | DEMO-SVM | 60.00 | 12.00 | 48.00 | 80.00% |
-| DEMO-CLUSTER | DEMO-ARCHIVE | DEMO-SVM | 100.00 | 65.00 | 35.00 | 35.00% |
+分发包为候选版。验证覆盖 Windows 上的隔离解压、CLI 和合成数据；三款客户端内的实际上传、技能发现和自动触发需要按客户端版本确认。原始日志、知识库和运行证据请留在私有目录。报告由本机脚本生成，Agent 对话和附件的处理范围由各客户端与组织设置决定。
 
-**最佳实践 · 老旧快照提醒**
+## 开发与维护
 
-| Cluster Name | SVM名字 | Volume Name | Snapshot Name | Snapshot Size | Creation Time |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| DEMO-CLUSTER | DEMO-SVM | DEMO-DATA | DEMO-SNAPSHOT | 256 GiB | 2026-06-01 00:00:00 |
+- [SAM 安装与知识库](docs/Skill中文安装与使用指南.md) · [源码体验](docs/quick-start-zh.md)
+- [PA 源码与报告口径](packages/pa/README.md) · [PA 虚构样板](examples/PA报告样板.md)
+- [Trend 源码与趋势口径](packages/trend/README.md)
+- [报告目录与维护边界](docs/report-catalog.md) · [变更记录](CHANGELOG.md) · [安全说明](docs/security.md)
 
-以 2026-11-24 为固定样板评估日期，该快照严格超过 120 天；这里只展示提醒，不执行清理。[查看更多模块样板与字段解释 →](examples/SAM报告样板.md)
-
-## 能生成什么？
-
-- 控制器设备信息、支持生命周期和容量使用情况。
-- Aggregate、Volume、FlexGroup、Bucket、分层容量和 export-policy 信息。
-- 磁盘、磁盘柜、交换机、BMC/SP 固件信息；知识库可用于版本对照。
-- Network/EMS 网络配置与事件、Case 服务记录匹配。
-- 14 项最佳实践检查，包括老旧快照、配置规范和 FlexGroup Convert 评估建议。
-- 完整来源时生成 **25 个 Sheet**，含 Cover 和 Index；真正缺少对应固件源日志时，只允许跳过相关固件页并说明原因。损坏或解析失败不能冒充“没有日志”。
-
-容量未知值显示 `N/A`，不等于真实的 `0`。老旧快照条件为严格超过 120 天；Convert 仅是建议，不执行变更。具体覆盖项以源码和输入来源为准，不代表对所有 ONTAP 版本的全面合规认证。
-
-## 这是一个 Skill，还是普通脚本？
-
-这是**包含主 Skill、六个子 Skill、配套 Python 脚本和管理工具的项目源码**。Agent 通过各目录的 `SKILL.md` 理解任务，再调用脚本处理日志；GitHub 本身不会运行这些 Skill。
-
-| 模块目录 | 用途 |
-|---|---|
-| `src/NetApp-SAM-Report` | 主 Skill：组织六模块、整合报告 |
-| `src/1-netapp-controller-eos-ma` | 控制器和生命周期 |
-| `src/2-netapp-capacity-aggr-vol-fg` | 容量、卷、Aggregate 和 FlexGroup |
-| `src/3-jv-case` | Case 匹配 |
-| `src/4-netapp-firmware-shelf-io-sp` | 固件信息 |
-| `src/5-netapp-network-ems` | 网络与 EMS |
-| `src/6-best-practice-check` | 最佳实践规范检查 |
-
-仓库还保留趋势分析 Skill、共享运行依赖及旧适配器。**不能只复制主 Skill 目录就认为全部依赖已经安装。**
-
-## 下载与安装
-
-现已提供可导入的 **Skill 分发候选包**，支持 Codex、WorkBuddy、TRAE 的明确目录安装；不是只下载主 Skill 文件夹。维护者已有的生产 Skill 部署继续独立使用，未因本次 GitHub 接入改变。
-
-### 安装步骤
-
-1. 在本仓库打开 `distribution/netapp-sam-report-portable.zip`，点击下载原始文件；同时下载该目录的 `SHA256SUMS.txt`，核验哈希。GitHub 的“Download ZIP”下载的是整个源码仓库，不能代替这个 Skill 安装包。
-2. 阅读 [Skill 中文安装与使用指南](docs/Skill中文安装与使用指南.md)。Codex / TRAE 解压后使用明确目录安装器；WorkBuddy 可按指南上传原始 Skill ZIP。
-3. 按 [知识库输入约定](docs/知识库输入约定.md)准备自己的输入，在新的独立工作空间执行 setup、doctor，再让 Agent 生成报告；先用非生产样本验证。
-
-包内包含可阅读的安装器、Python 入口与六模块运行源码（`assets/runtime.zip`），不含客户日志、报告或知识库。包固定基于已审核提交 `8f611405938c656e5045993b223ab1e67504a807`，不会因仓库文档更新而自动变化。Python 依赖及 7-Zip 需要另外准备。实际三个客户端 UI 导入、自动触发及新机器依赖安装尚未验证；详见 [分发验收说明](docs/skill-distribution-validation.md)。这不是稳定 Release。
-
-## 快速体验：不使用真实客户数据
-
-以下命令在仓库根目录运行。已验证环境为 Windows、CPython 3.14；依赖版本见 `requirements.in` 和 `requirements.lock.txt`。其他操作系统、Agent 及新机器依赖安装尚未完整验收，请先使用独立 Python 环境，不影响现有环境。
-
-首次使用一个全新下载/克隆目录时：
-
-```text
-python -B tools/candidate_runtime.py install
-python -B tools/candidate_runtime.py doctor
-python -B tools/candidate_runtime.py test
-python -B tools/package_candidate.py --output .local/demo-package
-python -B tools/validate_synthetic_report.py --archive .local/demo-package/netapp-sam-report-shared-candidate.zip --output .local/demo-complete --scenario complete
-```
-
-`install` 只安装到本项目的 `.local`，不注册到 Agent、不覆盖已部署 Skill；已有本地配置时拒绝覆盖，请勿重复安装。合成验收使用虚构日志和知识库，经实际六模块生成示例报告；报告路径及断言结果见指定输出目录的 `summary.json`。示例不能用于客户决策。
-
-`sam.py report/trend` 的替代配置保护门槛仍保留，不是目前已验证的通用安装入口。不要通过删除保护或修改业务源码来“安装成功”。
-
-## 安全与维护状态
-
-- 项目基于 `0.5.0`，首次 main 提交为 `54c9acad9752ced4aeb99e3548099bec6455a5be`，不是稳定 tag 或 Release。
-- 首次提交的干净本地检出通过 38 项测试及四场景 188 项合成断言；本轮文档变更需另记验证证据。
-- 尚未配置 CI/分支保护；全部 Sheet 的像素/打印验收和新机器安装仍待完成，部分长表头可能截断。
-- 仓库公开不等于输入数据公开：真实 ASUP、报告、知识库、客户身份、网络信息、凭据和私有配置必须保留在使用者本地，禁止提交。
-- 原私有维护工作区的 `project/src` 仍是唯一业务修改源；当前 Git 源码是脱敏版本边界，生产副本不是第二开发源。
-
-## 中文导航
-
-- [SAM 报告样板](examples/SAM报告样板.md)：纯虚构数据，查看各模块典型字段。
-- [多报告接入规范](docs/report-catalog.md)：SAM、PA、Trend 的边界与后续管理方式。
-
-- [中文使用指南](docs/quick-start-zh.md)：输入、输出、体验方式和正式接入边界。
-- [项目维护规则](AGENTS.md)：审批、测试、提交和数据安全。
-- [后续计划](docs/roadmap.md)：共享安装、维护源交接和发布门槛。
-- 技术明细（部分英文）：[架构](docs/architecture.md)、[维护命令](docs/maintenance.md)、[验收](docs/acceptance.md)、[安全](docs/security.md)、[回滚](docs/rollback.md)。
+项目公开可查看。仓库尚未选定开源许可证，团队使用或再分发前请与维护者确认授权。

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 重写面向同事的首页和三客户端安装指南，增加 PA 和 Trend 的独立 Skill ZIP、SHA-256 和可重建脚本。保留原 SAM 导入包与 PA 源码包。
+
 - 接入 Trend Report 源码候选 `packages/trend`。统一生成四章离线 HTML、Excel 和分享 ZIP。加入 SAM 输入复制与读取异常检查、硬件 EOS 复核，以及虚构 SAM/PA 四章交付测试。
 
 - SAM 主 Skill 说明加入正式报告只交付 Excel 的流程。运行和覆盖记录保存在本地工作目录，验收后的 Excel 按站点归档。
