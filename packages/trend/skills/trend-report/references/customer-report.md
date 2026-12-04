@@ -9,6 +9,13 @@
   local hardware EOS reference by exact normalized model or a reviewed alias.
   Record missing dates and conflicts in the full inventory reconciliation.
   Use the reconciliation for both report formats, including the EOS chart and workbook summary.
+  Show capacity dates with the year in the directory, chart and workbook.
+  Prefer explicit sampling metadata. For recognised SAM generation timestamps
+  use the latest matching month/day on or before the generation date. A private
+  checksum-to-year mapping can cover reviewed legacy files. Set
+  `sam_reviewed_years` in the customer config to a local JSON file mapping each
+  reviewed workbook's SHA-256 to its four-digit sampling year. Keep month precision
+  when a sampling day is unavailable.
 - PA uses actual request windows, source hashes, per-metric compatibility, and
   independent site histories. Retain single-batch views, missing observations and
   cloud identity and calibration limits. See the PA skill's data contract.
@@ -50,6 +57,9 @@
   environment, obtain Apache ECharts 5.4.3 with `npm pack echarts@5.4.3` and
   extract `package/dist/echarts.min.js`, `package/LICENSE`, and `package/NOTICE`.
   The generator verifies the expected script checksum.
+  Customer PA pages show the header first and asynchronously unpack the full
+  model with the browser's gzip decompression API. Use a current browser for
+  the offline charts.
 - Input/output evidence stays local under `.local/customer-reports/<run-id>`.
   SAM copies, timestamps and hashes are captured before period selection.
   A read or format failure aborts the run instead of falling back to older

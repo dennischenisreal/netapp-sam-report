@@ -6,7 +6,7 @@ description: Generate recurring NetApp ONTAP PA performance Excel reports from o
 # NetApp PA Report
 
 This Skill is the installed entry to the managed `netapp-pa-report` project,
-not a second copy of its parsers. Current package baseline: version 0.1.1.
+not a second copy of its parsers. Current package baseline: version 0.2.1.
 
 ## Generate A Report
 
@@ -25,7 +25,9 @@ python "<skill-dir>/scripts/run.py" --source "D:/Private/PA/Site-A/20261118" --s
 - List available Site/batch directories first when asked to process multiple Sites. Run sequentially by Site; do not merge their input trees or multiple windows of a node.
 - ASUP is optional. Select the same Site's actual snapshot directory containing `.7z` files directly. Missing ASUP leaves port role unknown; it does not invalidate PA metrics.
 - A new label creates a new private `.local/runs/<label>/<site>/` directory. Refuse existing runs rather than silently replacing them.
-- Add `--publish` when delivering an approved run. It reads `reports_root` from the ignored project `config/project.local.json` and creates one versioned workbook plus `.run.json` and `.verification.json` sidecars per Site. A generation request authorizes ordinary local output, not overwriting an earlier report.
+- Add `--publish` when delivering an approved run. It reads `reports_root` from the ignored project `config/project.local.json` and writes only `<Site>/PA_Report_<Site>_<YYYYMMDD>.xlsx`. Date means the latest requested PA sampling end in UTC+08:00, not execution/archive dates. Full per-node windows are in 指标说明.
+- Keep run labels, verification/manifests, previews and backups in private `.local/` only, never beside formal workbooks. Dates remain distinct for recurring samples. Use `--publish --replace` only when the user authorizes replacing the same-date workbook; it backs up the prior file privately. Repeated generation still needs a new run label.
+- When the user requests old-output cleanup, inventory exact paths and periods first. Replace only verified reports for the requested Site/batch, move prior reports/sidecars out of the formal directory to private backup, preserve other dates/months, and never delete PA inputs or trusted evidence caches.
 - The existing local formal output is configured for the user's PA report directory. Do not hardcode personal paths in source or change that configuration merely to run a test.
 - Use `--baseline-cache` or `--counter-cache` only for explicitly trusted local intermediates. Cache reuse verifies PA SHA and identity; it is not an independent re-decode or vendor calibration.
 

@@ -36,7 +36,7 @@ python -X utf8 -B prepare.py
 & "./runtime/.local/venv/Scripts/python.exe" -X utf8 -B runtime/run_pa_report.py --source "D:/Private/PA/Site-A/Batch-01" --site "Site-A" --label "Batch-01" --work-root "D:/Private/PA-Runs"
 ```
 
-没有 Artifact Tool 的机器可以导入说明，但当前 PA Excel 生成会在依赖检查处停止。Agent 可依据 `--doctor` 的具体输出定位缺项。首次获得验证版后，按需复制 `runtime/config/project.example.json` 为 `project.local.json`、填写 `reports_root`，并在适用的运行加 `--publish`。有同期 ASUP 时加 `--asup`。每次新运行使用唯一标签。
+部分 Codex 运行环境也可能没有 Artifact Tool。没有该组件的机器可以导入说明，但当前 PA Excel 生成会在依赖检查处停止。Agent 可依据 `--doctor` 的具体输出定位缺项。首次获得验证版后，按需复制 `runtime/config/project.example.json` 为 `project.local.json`、填写 `reports_root`，并在适用的运行加 `--publish`。有同期 ASUP 时加 `--asup`。每次新运行使用唯一标签。PA 0.2.1 的正式文件名为 `PA_Report_<Site>_<YYYYMMDD>.xlsx`，日期取最晚请求采样结束日（UTC+08:00）。同日已存在时默认停止。历史工作簿可通过实际采样和 SHA-256 登记到 Trend。
 
 > 用 netapp-pa-report-portable，为 Site-A 的这批 PA 归档生成性能 Excel，告诉我实际采样窗口和未知指标。
 

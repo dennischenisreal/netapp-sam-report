@@ -5,7 +5,7 @@
 | 你手上的文件 | 选用 Skill | 得到的报告 | 下载 |
 | --- | --- | --- | --- |
 | ONTAP ASUP `.7z`，以及适用的知识库 | `netapp-sam-report-portable` | 配置、容量、固件、网络/EMS、Case 和最佳实践巡检 Excel，完整来源时 25 个工作表 | [SAM Skill ZIP](distribution/netapp-sam-report-portable.zip?raw=true) |
-| 同站点、同批次的 Performance Archive `.7z` | `netapp-pa-report-portable` | 九页性能 Excel，覆盖节点、卷、网络、协议和 FabricPool，可用同期 ASUP 补充端口角色 | [PA Skill ZIP](distribution/pa/netapp-pa-report-portable.zip?raw=true) |
+| 同站点、同批次的 Performance Archive `.7z` | `netapp-pa-report-portable` | 0.2.1 九页性能 Excel，覆盖节点、卷、网络、协议和 FabricPool，可用同期 ASUP 补充端口角色 | [PA Skill ZIP](distribution/pa/netapp-pa-report-portable.zip?raw=true) |
 | 已生成的多期 SAM 和 PA Excel | `netapp-trend-report-portable` | 容量、性能、设备盘点、Case 四章的离线 HTML，分章 Excel 与分享 ZIP | [Trend Skill ZIP](distribution/trend/netapp-trend-report-portable.zip?raw=true) |
 
 三个 Skill 可独立使用。手上已有历史 Excel 时，可直接安装 Trend。趋势报告按实际采样日期与可比范围展示，只有一期时可作为基线。

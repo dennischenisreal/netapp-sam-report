@@ -1,2 +1,4 @@
 280e7905e5a759a6059450ebbd57033d95c9905050171a936b51432edad1266d  netapp-pa-report-0.1.1-source.zip
-c4c22967548ca742a3c18dd2f44d6e55ff17f5628c6c9ad57cd849dd28836ec8  netapp-pa-report-portable.zip
+1c0af3f35b3f18e030a59cee721e2830fcdd02dad5317775728fe84a01918167  netapp-pa-report-0.2.0-source.zip
+6c419a1b5c3eb65da950e85ae8cfb323a64605e5cc19771d1bc9c54ba28b9ab2  netapp-pa-report-0.2.1-source.zip
+d68946284b6535a30d7d05acd37034802e0a8f922c3e2e5e8fe95fad9b5771eb  netapp-pa-report-portable.zip

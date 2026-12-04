@@ -49,6 +49,7 @@ def read_workbook(payload):
 def parse_grids(grids):
     result = {"tables": {}, "notes": grids.get("指标说明", []), "issues": []}
     headers_by_sheet = {}
+    missing_fg_summaries = []
     for table_name, (sheet_name, signature) in TABLES.items():
         rows = grids.get(sheet_name)
         if rows is None:
@@ -58,6 +59,9 @@ def parse_grids(grids):
             index for index, row in enumerate(rows)
             if signature.issubset({label(value) for value in row if isinstance(value, str)})
         ]
+        if not candidates and table_name in {"fg_groups", "fg_nodes"}:
+            missing_fg_summaries.append(table_name)
+            continue
         if len(candidates) != 1:
             result["issues"].append({"table": table_name, "code": "header_ambiguous_or_absent", "severity": "error"})
             continue
@@ -101,4 +105,12 @@ def parse_grids(grids):
                 "annotations": annotations,
                 "records": records,
             }
+    # PA omits both derived summaries for a batch with no FlexGroup members.
+    # Require a valid, empty member table before treating an omitted summary as empty.
+    members = result["tables"].get("fg_members")
+    if len(missing_fg_summaries) != 2 or members is None or members["records"]:
+        result["issues"].extend(
+            {"table": name, "code": "header_ambiguous_or_absent", "severity": "error"}
+            for name in missing_fg_summaries
+        )
     return result

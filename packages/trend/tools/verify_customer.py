@@ -1,8 +1,11 @@
 """Exercise the customer CLI against SAM and PA workbooks created in-place."""
 import argparse
+from base64 import b64decode
 from datetime import date, timedelta
+from gzip import decompress
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from zipfile import ZipFile
@@ -13,8 +16,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.netapp_trend.catalog import sha256
+from src.netapp_trend.customer_delivery import stage_sam_years
 from src.netapp_trend.customer_report import sam_reports
-from src.netapp_trend.pa_adapter import TABLES
+from src.netapp_trend.pa_adapter import TABLES, parse_grids
+
+
+def verify_empty_flexgroup():
+    sheet = "FlexGroup"
+    headers = ["集群", "成员卷", "FlexGroup 大卷"]
+    for rows, expected_errors in (
+        ([headers], set()),
+        ([headers, ["example-cluster", "example-member", "example-parent"]], {"fg_groups", "fg_nodes"}),
+        ([], {"fg_members", "fg_groups", "fg_nodes"}),
+    ):
+        result = parse_grids({sheet: rows})
+        assert {issue["table"] for issue in result["issues"] if issue["table"].startswith("fg_")} == expected_errors
 
 
 def write_json(path, value):
@@ -92,6 +108,7 @@ def fixtures(root):
 
 
 def main():
+    verify_empty_flexgroup()
     parser = argparse.ArgumentParser()
     parser.add_argument("--sam-code", type=Path, required=True)
     parser.add_argument("--echarts-package", type=Path, required=True)
@@ -112,6 +129,25 @@ def main():
         assert archive.testzip() is None and "index.html" in archive.namelist()
         assert len([name for name in archive.namelist() if name.endswith(".xlsx")]) == 4
         assert len([name for name in archive.namelist() if name.endswith(".html")]) == 5
+    performance = next(output.rglob("performance.html")).read_text(encoding="utf-8")
+    compressed = re.search(r'<script id="report-data" type="application/octet-stream">([^<]+)</script>', performance)
+    assert compressed and len(json.loads(decompress(b64decode(compressed[1])))["batches"]) == 2
+    assert 'id="pa-loading"' in performance
+    sys.path.insert(0, str(args.sam_code.resolve()))
+    from report_dates import parse_report_period, select_report_files
+
+    rollover = root / "rollover"
+    (rollover / site).mkdir(parents=True)
+    examples = ["SAM_11月.xlsx", "SAM_12月_20260102_150000.xlsx", "SAM_1月3日_20260104_150000.xlsx"]
+    evidence = []
+    for name in examples:
+        path = rollover / site / name
+        path.write_bytes(name.encode("utf-8"))
+        evidence.append({"file": name, "sha256": sha256(path.read_bytes())})
+    stage_sam_years(rollover, {site: evidence}, {evidence[0]["sha256"]: 2025}, parse_report_period)
+    assert list(select_report_files(rollover / site)) == ["2025年11月", "2025年12月", "2026年1月"]
+    assert parse_report_period(rollover / site / examples[1]) == (2025, 12, 0)
+    assert parse_report_period(rollover / site / examples[2]) == (2026, 1, 3)
     inventory = next(output.rglob("*设备盘点*.xlsx"))
     book = load_workbook(inventory, read_only=True)
     rows = list(book["硬件EOS逐台核对"].values)[1:]

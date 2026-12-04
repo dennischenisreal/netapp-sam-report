@@ -1,14 +1,14 @@
 # NetApp PA Report
 
 本地离线 Performance Archive 性能报告与可维护的 Codex Skill。
-当前源码安装候选为 **0.1.1**，保留已经审阅的九个 Sheet 和指标口径。
+当前源码安装候选为 **0.2.1**，保留九个 Sheet；端口用途区分实际 LIF 用途与物理 Role。
 代码与 Skill 使用同一份源码；不依赖在线解析服务，不涉及采集工具改造。
 
 ## 日常使用
 
 统一仓库为 `dennischenisreal/netapp-sam-report`，PA 位于 `packages/pa`。
 可以克隆完整仓库后进入该目录，或者下载独立的
-`netapp-pa-report-0.1.1-source.zip`、校验 SHA256 后解压。
+`netapp-pa-report-0.2.1-source.zip`、校验 SHA256 后解压。
 ZIP 是完整源码安装包，不是上传单个 SKILL.md 的通用导入包。
 SAM 保持独立安装包；统一 Trend 包尚待后续开发。
 
@@ -23,7 +23,7 @@ python "$env:USERPROFILE/.codex/skills/netapp-pa-report/scripts/run.py" --source
 以后可以直接对 Codex 说：“使用 netapp-pa-report，生成这个目录本批 PA report。”
 新会话会发现安装的 Skill；当前会话也可以直接读取其 SKILL.md。
 每个 Site、每批采样分别运行，`--label` 必须唯一。
-ASUP 只补充端口 Role，省略时显示未知，不影响 PA 性能计算。
+ASUP 补充当前 LIF 用途、IFGRP 成员与物理 Role，省略时显示未知，不影响 PA 性能计算。
 
 本机正式输出目录保存在 **不入库** 的 `config/project.local.json` 的
 `reports_root` 中。其他机器需按 `config/project.example.json` 建立本地配置，
@@ -32,11 +32,15 @@ ASUP 只补充端口 Role，省略时显示未知，不影响 PA 性能计算。
 首次使用需要按示例建立自己的私有配置；安装器不会替新用户配置客户输出目录。
 已经安装同名但来源不同的 Skill 时会停止，不覆盖已有版本。
 
-每次正式输出为 `<reports_root>/<Site>/PA_Report_<Site>_<采样起始月>_<批次>.xlsx`，
-另附 `.run.json` / `.verification.json`。同月两次采样不会互相覆盖。
+每次正式输出为 `<reports_root>/<Site>/PA_Report_<Site>_<YYYYMMDD>.xlsx`。
+日期取本批 PA 最晚请求采样结束日（UTC+08:00），不取生成时间或日志文件名日期；
+“指标说明”列明日期规则、总体范围和逐节点精确采样时间。
+正式目录只放 Excel，运行/校验清单及预览保留在私有 `.local/runs/`。
+不同日期分别保留；同一天重新生成时默认拒绝覆盖，用户确认后用
+`--publish --replace`，旧文件先备份到私有运行目录。
 不加 `--publish` 只在 `.local/runs/` 生成验证版。失败任务保留证据，不交付为成功。
-旧的初版月度文件保持不变；旧 `publish_performance_reports.ps1` 只保留兼容，
-常规报告不要使用其覆盖模式。
+旧的初版月度文件仅按用户明确的替换/清理范围迁出正式目录；
+旧 `publish_performance_reports.ps1` 只保留兼容，常规报告不要使用其覆盖模式。
 
 ## 已确认口径
 
@@ -45,6 +49,9 @@ Node、Aggr、Volume、FlexGroup、Network Port、热点卷分析、
 默认严格 CPU >70%、卷延迟 >10ms、单向端口利用率 >70%。
 僵尸块折算 TiB 使用 `blocks*4096/1024^4`，显示两位小数。
 完整定义与限制见 [报告口径](skills/netapp-pa-report/references/report-contract.md)。
+Network Port 用途按当前 LIF 角色/服务经 IFGRP 回溯物理口，
+明确区分业务、cluster 集群互联及 intercluster 集群间通信；原始物理 Role 另列。
+共用口标注共用，但不将物理网卡流量拆成各 LIF 或业务流量。
 
 PA 解析仍属实验解析，SMB/云端延迟尚待 AIQUM 同窗校准。
 端口延迟无已验证 counter，保留 N/A。短采样不代表整月均值。

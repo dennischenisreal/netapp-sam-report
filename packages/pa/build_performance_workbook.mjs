@@ -225,7 +225,7 @@ const sourceRows = [
 ];
 notes.getRange(`A${sourceHeader + 1}:F${sourceHeader + sourceRows.length}`).values = sourceRows;
 notes.getRange(`A${sourceHeader + 1}:F${sourceHeader + sourceRows.length}`).format.rowHeight = 27;
-notes.getRange(`D${sourceHeader + 1}:E${sourceHeader + sourceRows.length}`).setNumberFormat("yyyy-mm-dd hh:mm");
+notes.getRange(`D${sourceHeader + 1}:E${sourceHeader + sourceRows.length}`).setNumberFormat("yyyy-mm-dd hh:mm:ss");
 for (const area of ["A4:B4", `A${sourceHeader}:F${sourceHeader}`]) {
   notes.getRange(area).format = {
     fill: colors.header, font: { name: font, size: 10, bold: true, color: "#FFFFFF" },
@@ -395,6 +395,7 @@ await fs.mkdir(path.join(outputDir, "previews"), { recursive: true });
 for (const [sheetName, range, suffix = ""] of [
   ...model.sheets.map(s => [s.name, `A1:${s.name === "Node" ? "K" : "J"}${Math.min(14, 5 + s.rows.length)}`]),
   ["指标说明", "A1:B12"], ["Volume", `N5:W${Math.min(17, 5 + volume.rows.length)}`],
+  ["指标说明", `A${sourceHeader}:F${Math.min(sourceHeader + 4, sourceHeader + sourceRows.length)}`, "SamplingWindows"],
   ["FlexGroup", `N5:W${Math.min(15, 5 + detail.rows.length)}`],
   ...(model.analysis_sheets ?? []).map(s =>
     [s.name, `A1:${column(Math.min(s.fields.length, 8) - 1)}${Math.min(11, 5 + s.rows.length)}`]),
@@ -415,6 +416,13 @@ for (const [sheetName, range, suffix = ""] of [
     ["Aggr", "O5:V12", "ReadWrite"],
     ["Volume", `${fieldColumn(volume, "zombie_blocks")}5:${fieldColumn(volume, "actual_end")}12`, "Zombie"],
     ["Network Port", `${netCol("rx_peak")}5:${netCol("rx_longest")}12`, "Directions"],
+    ...(() => {
+      const index = network.rows.findIndex(r => r.purpose_roles?.includes("intercluster"));
+      return index < 0 ? [] : [
+        ["Network Port", `A${index + 5}:J${Math.min(index + 11, network.rows.length + 5)}`, "Intercluster"],
+        ["Network Port", `${netCol("ifgrp")}${index + 5}:${netCol("role_source")}${Math.min(index + 9, network.rows.length + 5)}`, "RoleEvidence"],
+      ];
+    })(),
     ...(detail.rows.length && detail.fields.some(f => f.key === "peer_iops_ratio") ? [
       ["FlexGroup", `${fieldColumn(detail, "peer_iops_ratio")}5:${fieldColumn(detail, "hot_longest")}12`, "HotspotRatios"],
       ...(() => {

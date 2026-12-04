@@ -1,4 +1,5 @@
-const model = JSON.parse(document.querySelector("#report-data").textContent);
+const model = typeof loadedCustomerModel === "undefined" ?
+  JSON.parse(document.querySelector("#report-data").textContent) : loadedCustomerModel;
 const app = document.querySelector("#app");
 const latest = model.batches.length - 1;
 const names = {...model.modules, dashboard:"总览", evidence:"批次证据"};

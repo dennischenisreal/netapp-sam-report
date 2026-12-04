@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 整合 PA 0.2.1 的采样结束日文件命名及端口用途更新，以及 Trend 的加载提示与容量跨年采样日期显示。用整合后的源码重建 PA 和 Trend 便携包。
+
 - PA 和 Trend 分发包加入首次运行入口。PA 自动连接现有 Artifact Tool 并预检，Trend 用 Python 准备固定版本 ECharts 和两期离线演示。
 
 - 重写面向同事的首页和三客户端安装指南，增加 PA 和 Trend 的独立 Skill ZIP、SHA-256 和可重建脚本。保留原 SAM 导入包与 PA 源码包。

@@ -1,6 +1,6 @@
 """Synthetic workflow boundary tests; no customer archives or Artifact Tool required."""
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ from unittest.mock import patch
 import zipfile
 
 import run_pa_report as workflow
+from verify_performance_compact import same_timestamp
 from tools.check_source_privacy import problems
 
 
@@ -24,6 +25,14 @@ def node(name="test-01", start="2026-12-02T01:00:00+00:00"):
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_excel_timestamp_precision_does_not_allow_second_drift(self):
+        expected = datetime(2026, 11, 18, 14, 47, 58)
+        self.assertTrue(same_timestamp(expected, expected))
+        self.assertTrue(same_timestamp(expected - timedelta(milliseconds=1), expected))
+        self.assertFalse(same_timestamp(expected - timedelta(milliseconds=2), expected))
+        self.assertFalse(same_timestamp(expected - timedelta(seconds=1), expected))
+        self.assertFalse(same_timestamp(None, expected))
+
     def test_safe_names_and_traversal(self):
         self.assertEqual(workflow.leaf("Site A & B"), "Site A & B")
         for value in ("", "..", "../other", "other\\file", "COM1", "NUL.txt", "site.", "site "):
@@ -42,6 +51,18 @@ class WorkflowTests(unittest.TestCase):
         value["requested_end_ms"] = value["requested_start_ms"]
         with self.assertRaises(ValueError):
             workflow.sampling_month([value])
+
+    def test_delivery_date_is_latest_pa_end_not_generation_or_label(self):
+        model = {"customer": "Test", "info": [["existing", "preserved"]]}
+        batch = [node(start="2026-11-17T23:00:00+00:00"),
+                 node("test-02", start="2026-11-18T15:30:00+00:00")]
+        workflow.delivery_metadata(model, batch)
+        self.assertEqual(model["output_filename"], "PA_Report_Test_20261119.xlsx")
+        self.assertEqual(model["sampling_date"], "20261119")
+        self.assertEqual(model["sampling_start_ms"], batch[0]["requested_start_ms"])
+        self.assertEqual(model["sampling_end_ms"], batch[1]["requested_end_ms"])
+        self.assertIn("2026-11-19 01:30:00", model["info"][1][1])
+        self.assertEqual(model["info"][-1], ["existing", "preserved"])
 
     def test_inventory_deduplicates_exact_sources(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -96,7 +117,7 @@ class WorkflowTests(unittest.TestCase):
     def report(self, root):
         report = root / "run/report"
         report.mkdir(parents=True)
-        source = report / "PA_Report_Test_202612_first.xlsx"
+        source = report / "PA_Report_Test_20261202.xlsx"
         with zipfile.ZipFile(source, "w") as archive:
             archive.writestr("synthetic-package-marker", "not a real customer workbook")
         workflow.save(report / "report_model.json", {
@@ -114,11 +135,38 @@ class WorkflowTests(unittest.TestCase):
             report, source = self.report(root)
             result = workflow.publish(report, root / "published", {"version": "test"})
             self.assertEqual(result.read_bytes(), source.read_bytes())
-            self.assertTrue(result.with_suffix(".run.json").is_file())
-            self.assertTrue(result.with_suffix(".verification.json").is_file())
+            self.assertTrue((report.parent / "publication.json").is_file())
+            self.assertEqual([p.name for p in result.parent.iterdir()], [result.name])
             with self.assertRaises(ValueError):
                 workflow.publish(report, root / "published", {})
             self.assertEqual(result.read_bytes(), source.read_bytes())
+
+    def test_explicit_replacement_backs_up_old_report_outside_formal_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report, source = self.report(root)
+            prior = root / "published/Test" / source.name
+            prior.parent.mkdir(parents=True)
+            prior.write_bytes(b"prior report")
+            result = workflow.publish(report, root / "published", {}, replace=True)
+            self.assertEqual(result.read_bytes(), source.read_bytes())
+            self.assertEqual((report.parent / "replaced-report" / source.name).read_bytes(), b"prior report")
+            self.assertEqual([p.name for p in result.parent.iterdir()], [result.name])
+            record = workflow.load(report.parent / "publication.json")
+            self.assertEqual(record["replaced_sha256"], hashlib.sha256(b"prior report").hexdigest())
+
+    def test_failed_atomic_replacement_preserves_old_report_and_removes_temp(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report, source = self.report(root)
+            prior = root / "published/Test" / source.name
+            prior.parent.mkdir(parents=True)
+            prior.write_bytes(b"prior report")
+            with patch.object(workflow.os, "replace", side_effect=PermissionError("locked")):
+                with self.assertRaises(PermissionError):
+                    workflow.publish(report, root / "published", {}, replace=True)
+            self.assertEqual(prior.read_bytes(), b"prior report")
+            self.assertEqual([p.name for p in prior.parent.iterdir()], [prior.name])
 
     def test_tampered_workbook_cannot_be_published(self):
         with tempfile.TemporaryDirectory() as directory:

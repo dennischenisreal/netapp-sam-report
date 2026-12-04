@@ -27,7 +27,10 @@ require the user to request four separate reports.
    have not changed for a site, reuse its accepted history and show the actual
    last sample. A report refresh does not create a PA observation.
 4. Verify the index and each generated HTML/Excel pair using the local run manifest.
-   Check the PA comparisons and missing-input notices. Confirm the HTML opens
+   Check the PA comparisons and missing-input notices. Confirm the PA first
+   chart appears after the page loads its compressed data. If capacity history
+   spans years, verify the displayed years and the order across December and
+   January. Confirm the HTML opens
    offline, the homepage chapter list links to each site, the chapter-level
    Excel downloads resolve with distinct site and date filenames, and each
    chapter can switch sites from the left of its header. Verify the capacity

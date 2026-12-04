@@ -54,3 +54,61 @@ ZIP or a stable Release. New-machine and cross-Agent installation, remote CI,
 AIQUM calibration and the unified Trend Skill remain unverified/unimplemented.
 Remote synchronization evidence is the actual pushed feature commit, not a
 claim inferred from these local tests.
+
+## Port Purpose Mapping Validation (2026-11-27)
+
+PA 0.2.0 separates current LIF-backed purpose from the deprecated physical Role.
+Numerical performance metrics and the nine-sheet layout remain unchanged.
+
+- 100 tests passed in the canonical project, including synthetic identity,
+  stale-cache, IFGRP alias, dedicated/shared purpose, VLAN and current-placement
+  regressions. Source privacy, Skill structure and installed `--doctor` passed.
+- A new private two-node smoke run passed the approved driver, saved-cell,
+  native-duration and formula checks. Its previews show dedicated intercluster
+  physical members. No smoke workbook was published.
+- The requested larger Site report matched ASUP for all 38 PA nodes. Independent
+  inspection found 31 intercluster LIF IPs, matching the existing SAM interface
+  inventory, and all 53 backing physical PA ports were present, including six
+  shared business/intercluster ports.
+- The requested workbook passed 90,376 saved model-cell checks, 20,478 unchanged
+  baseline metric checks and 4,198 native-duration checks, with no formula errors.
+  Comparison with the previous compact model found 77,995 existing fields
+  outside the intentionally changed purpose/source fields unchanged.
+- Shared and dedicated purpose previews, raw-Role/source detail and the main
+  Network Port view were inspected. Delivery used a new versioned filename,
+  preserving the earlier formal workbook.
+
+These runs explicitly reused trusted local PA baseline/native-interval and
+focused-counter caches after source SHA/identity verification, while parsing
+the ASUP network mapping afresh. They are not independent PA re-decoding or
+vendor calibration. Configuration snapshots do not identify historical LIF
+traffic; shared-port PA throughput cannot be separated by purpose.
+Customer evidence and exact run identities remain private.
+
+## Date-Based Output Validation (2026-11-27)
+
+PA 0.2.1 changes delivery naming and provenance placement, not numerical metrics.
+
+- 104 tests passed in the canonical project, including latest PA end-date naming,
+  explicit replacement/private backup, locked replacement failure and Excel
+  timestamp precision. Source privacy and Skill structure passed.
+- A new private two-node smoke run passed without publication. The updated notes
+  and source-window previews were inspected, including second-resolution dates.
+- Four requested Site reports (62 nodes) passed the approved driver and publication
+  hash checks. They retain nine sheets, with 136,557 model-cell checks, 28,276
+  unchanged baseline metric checks, 6,018 native-duration recomputations and 248
+  source timestamp checks; no formula errors were found.
+- Filenames use the latest requested PA end date in UTC+08:00. Notes explicitly
+  distinguish batch range from continuous coverage and retain per-node windows.
+  Excel serial round-trip precision is checked within 1.1 milliseconds; a drift
+  of two milliseconds or one second is rejected by synthetic tests.
+- New publication writes only XLSX to the formal directory. Private publication
+  manifests preserve hashes and replacement provenance. Removal of pre-existing
+  outputs is a separately authorized, exact-path operation; open workbook locks
+  must be released by the user, never bypassed by terminating Excel.
+- SAM's existing isolated runtime passed all 38 regression tests unchanged.
+
+The runs reused explicitly trusted PA/native and focused-counter caches with
+fresh source SHA/identity checks, and parsed ASUP mappings afresh. They are not
+independent re-decoding or same-window vendor calibration. Customer evidence,
+private cleanup/replacement backups and run identities remain local.
