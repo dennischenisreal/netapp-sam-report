@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Show the customer PA header while the browser unpacks the compressed trend data.
+- Include the capacity sampling year with month or day precision and verify
+  ordering across December and January.
+
 ## 0.4.0-dev — 2026-12-01
 
 - Offline multi-site PA portal with independent sample calendars and single-batch baselines.

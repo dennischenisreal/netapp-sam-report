@@ -1,6 +1,9 @@
 import hashlib
+import json
+from datetime import date
 from html.parser import HTMLParser
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -42,6 +45,36 @@ def snapshot_sam(root, target, names):
             os.utime(copy, ns=(before.st_atime_ns, before.st_mtime_ns))
             evidence[name].append({"file": item.name, "sha256": hashlib.sha256(copy.read_bytes()).hexdigest()})
     return evidence
+
+
+def stage_sam_years(root, evidence, reviewed, parse_period):
+    """Attach year evidence to staged files while preserving sampling precision."""
+    for site, files in evidence.items():
+        for entry in files:
+            path = root / site / entry["file"]
+            if path.suffix.lower() != ".xlsx":
+                continue
+            period = parse_period(path)
+            if not period or period[0] is not None:
+                continue
+            _, month, day = period
+            year = reviewed.get(entry["sha256"])
+            provenance = "reviewed_history"
+            generated = re.search(r"_(20\d{6})_\d{6}(?:_\d+)?$", path.stem)
+            if year is None and generated:
+                stamp = generated[1]
+                issued = date(int(stamp[:4]), int(stamp[4:6]), int(stamp[6:]))
+                year = issued.year - ((month, day or 1) > (issued.month, issued.day))
+                provenance = "filename_generation_year"
+            if year is None:
+                continue
+            sidecar = path.with_suffix(".run.json")
+            metadata = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.exists() else {}
+            fields = metadata.setdefault("period", {})
+            fields.update(year=year, month=month, year_source=provenance)
+            if day:
+                fields["sample_date"] = date(year, month, day).isoformat()
+            sidecar.write_text(json.dumps(metadata, ensure_ascii=False), encoding="utf-8")
 
 
 class ReportLinks(HTMLParser):

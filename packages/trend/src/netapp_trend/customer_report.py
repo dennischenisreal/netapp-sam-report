@@ -40,21 +40,25 @@ ESC = html.escape
 CHART_SHA256 = "1156429a16a38cb8604dcc6518c19406d4226142d908f8edd2e3531443c54d19"
 
 
-def sam_reports(code, source_root, output_root, as_of, names, project):
+def sam_reports(code, source_root, output_root, as_of, names, project, year_evidence=None):
     # Run the SAM engine in its own import scope with its maintained Python modules.
     job = """
 import hashlib, json, sys, warnings
 from datetime import date
 from pathlib import Path
-code, source, output, as_of, sites, project = sys.argv[1:]
+code, source, output, as_of, sites, project, year_evidence = sys.argv[1:]
 sys.path.insert(0, code)
 sys.path.insert(0, project)
 from src.netapp_trend.customer_capacity import capacity_model, capacity_sheets
+from src.netapp_trend.customer_delivery import stage_sam_years
 from generate_capacity_report import extract_data, create_excel_report
 from generate_case_report import generate_case_report
 from generate_device_report import generate_device_report
 from report_dates import select_report_files, parse_report_period
 warnings.filterwarnings("error", message="报告日期或文件无法读取.*", category=UserWarning)
+if year_evidence:
+    evidence = json.loads(Path(year_evidence).read_text(encoding="utf-8"))
+    stage_sam_years(Path(source), evidence["inventory"], evidence["reviewed_years"], parse_report_period)
 
 as_of = date.fromisoformat(as_of)
 contracts = {
@@ -91,7 +95,8 @@ for name in json.loads(sites):
 Path(output, "sources.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
 """
     subprocess.run([sys.executable, "-B", "-X", "utf8", "-c", job, str(code), str(source_root),
-                    str(output_root), as_of.isoformat(), json.dumps(names, ensure_ascii=False), str(project)], check=True,
+                    str(output_root), as_of.isoformat(), json.dumps(names, ensure_ascii=False), str(project),
+                    str(year_evidence) if year_evidence else ""], check=True,
                    stdout=subprocess.DEVNULL)
     return read_json(output_root / "sources.json")
 
@@ -290,8 +295,10 @@ def customer_report(config_path, run_id, as_of):
         sam_output = review / "sam"
         sam_root, original_sam_root = review / "sam-inputs", sam_root
         snapshot = snapshot_sam(original_sam_root, sam_root, sam_names)
-        save_json(review / "sam-inputs.json", {"root": str(original_sam_root), "inventory": snapshot})
-        sam_sources = sam_reports(get_path("sam_code"), sam_root, sam_output, as_of, sam_names, project)
+        reviewed_years = read_json(get_path("sam_reviewed_years")) if config.get("sam_reviewed_years") else {}
+        year_evidence = review / "sam-inputs.json"
+        save_json(year_evidence, {"root": str(original_sam_root), "inventory": snapshot, "reviewed_years": reviewed_years})
+        sam_sources = sam_reports(get_path("sam_code"), sam_root, sam_output, as_of, sam_names, project, year_evidence)
         knowledge = get_path("hardware_eos_reference") if config.get("hardware_eos_reference") else None
         reference = hardware_reference(knowledge)
         inventory_models = {}
@@ -357,9 +364,12 @@ def customer_report(config_path, run_id, as_of):
                 elif key == "performance":
                     model = pa_models[name]
                     model.update(site=name, customerNavigation=True)
-                    page = html_document(model, pa_css, script, name + " 性能趋势")
+                    page = html_document(model, pa_css, script, name + " 性能趋势", compressed=True)
                     page = page.replace('<html lang="zh-CN">', '<html lang="zh-CN" class="customer customer-pa">', 1)
                     page = page.replace('<div id="app">', nav + '<div id="app">', 1)
+                    shell = chapter_hero(name, key, chapters[key]["label"])
+                    page = page.replace('<div id="app"></div>', '<div id="app">' + shell +
+                                        '<main><p id="pa-loading" role="status">正在加载性能趋势…</p></main></div>', 1)
                     page = page.replace("script-src 'unsafe-inline';", "script-src 'self' file: 'unsafe-inline';", 1)
                     page = page.replace('<script id="report-data"', '<script src="../assets/echarts.min.js"></script><script id="report-data"', 1)
                 elif key == "capacity":

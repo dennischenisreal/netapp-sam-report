@@ -1,6 +1,7 @@
 {
   "sam_root": "../.local/inputs/sam",
   "sam_code": "../sam_engine",
+  "sam_reviewed_years": null,
   "hardware_eos_reference": null,
   "pa_project_config": "project.local.json",
   "pa_catalog": "inputs.local.json",

@@ -758,8 +758,8 @@
     },
     {
       "path": "packages/trend/CHANGELOG.md",
-      "sha256": "089baec33cd7cad3f782ce8907e69b23581e85082db0fade35d4231eb174da4d",
-      "bytes": 3268
+      "sha256": "bbcd99fc63a58c0b45c53e0721529cb58ddca8b98fea0d997cd27aff6ce06ba1",
+      "bytes": 3483
     },
     {
       "path": "packages/trend/trend.py",
@@ -773,8 +773,8 @@
     },
     {
       "path": "packages/trend/config/customer.example.json",
-      "sha256": "e51b4ae170019cf9fd8db104ab44be9a8c4e95ec132186e65e82fb70b25e2c64",
-      "bytes": 336
+      "sha256": "061f5395ede47362d67725a35b4e4a527dd832e748f7f48fcf999959a0386c05",
+      "bytes": 366
     },
     {
       "path": "packages/trend/config/inputs.example.json",
@@ -843,8 +843,8 @@
     },
     {
       "path": "packages/trend/assets/trend.js",
-      "sha256": "c903914b5d79233826008501051c20bd661aa4c461a60a210d45354e0e27a4c8",
-      "bytes": 39839
+      "sha256": "357921beff9b4b61728b486dc9b66ddc99f45a88eb3df0142224c3da6f197b1d",
+      "bytes": 39908
     },
     {
       "path": "packages/trend/assets/customer.css",
@@ -918,8 +918,8 @@
     },
     {
       "path": "packages/trend/src/netapp_trend/preview.py",
-      "sha256": "059c9b9bae92eb809a01025743ac1fb11368d67bde20c80c23b94ed88a64d530",
-      "bytes": 6840
+      "sha256": "fb87fff7ac00a0220329e83fb809fcf53620371af6d7411d483466178bfd06f5",
+      "bytes": 7967
     },
     {
       "path": "packages/trend/src/netapp_trend/preview_validation.py",
@@ -933,8 +933,8 @@
     },
     {
       "path": "packages/trend/src/netapp_trend/customer_report.py",
-      "sha256": "fc5a7607ed19953497c99b89c46ee23484eeb6a1e9f7c8c5eea584c80d4d39b4",
-      "bytes": 25966
+      "sha256": "6fd261c4b0360ec0d4823f6da93c06ed90d6785b313ebd4306128603cb032c33",
+      "bytes": 26840
     },
     {
       "path": "packages/trend/src/netapp_trend/customer_capacity.py",
@@ -948,13 +948,13 @@
     },
     {
       "path": "packages/trend/src/netapp_trend/customer_delivery.py",
-      "sha256": "0a49e2d2596def6f4b00f297255abf93d83d9d47cdc2a6db2798705b058bc528",
-      "bytes": 4658
+      "sha256": "5055016da26ae21586280b606b74b40e0ca8d3128103b56f17b42b354db98b60",
+      "bytes": 6183
     },
     {
       "path": "packages/trend/skills/trend-report/SKILL.md",
-      "sha256": "c76ce6cb2d8d6d0336ce0fa236ff8f964c08a1251e3f98a7ff8d1c0968b9538a",
-      "bytes": 2289
+      "sha256": "376ebeb101d9996cdf12b306ab896f19b7b6c9911acd2cb62f02dc337fc0e91f",
+      "bytes": 2478
     },
     {
       "path": "packages/trend/skills/trend-report/agents/openai.yaml",
@@ -963,8 +963,8 @@
     },
     {
       "path": "packages/trend/skills/trend-report/references/customer-report.md",
-      "sha256": "95dccfed6565a13f78f22bb1e93772e5ac29dafd42f1e1524c6798bfc7a441ff",
-      "bytes": 4166
+      "sha256": "5205115abde64db452db8d66c3e276e12e3ba0e60febb79234fa9ab7ccc75057",
+      "bytes": 4840
     },
     {
       "path": "packages/trend/skills/netapp-performance-trend-report/SKILL.md",
@@ -1003,8 +1003,8 @@
     },
     {
       "path": "packages/trend/tools/verify_customer.py",
-      "sha256": "a35f2477b202175886aa2cccb36a7cb7056bd34fb8d65781952d372e5c272871",
-      "bytes": 6859
+      "sha256": "8ccc595b5cdc96662a23ef4615d90dbc95ead17faeef533f0f0c04f04f34d472",
+      "bytes": 8204
     },
     {
       "path": "packages/trend/tools/build_preview_workbook.mjs",

@@ -34,9 +34,30 @@ def accepted_comparison(root, evidence):
     }
 
 
-def html_document(model, css, javascript, title):
+def html_document(model, css, javascript, title, *, compressed=False):
     serialized = json.dumps(model, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     serialized = serialized.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    mode = "application/json"
+    if compressed:
+        from base64 import b64encode
+        from gzip import compress
+
+        mode = "application/octet-stream"
+        serialized = b64encode(compress(serialized.encode("utf-8"), compresslevel=6, mtime=0)).decode("ascii")
+        javascript = """(async () => {
+          await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+          const payload = document.querySelector("#report-data");
+          const bytes = Uint8Array.from(atob(payload.textContent), character => character.charCodeAt(0));
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+          const loadedCustomerModel = JSON.parse(await new Response(stream).text());
+          payload.remove();
+        """ + javascript + """
+        })().catch(error => {
+          console.error(error);
+          const status = document.querySelector("#pa-loading");
+          if (status) status.textContent = "无法加载性能数据。请使用支持 gzip 解压的现代浏览器，或查看本站 Excel。";
+        });
+        """
     return (
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -45,7 +66,7 @@ def html_document(model, css, javascript, title):
         'connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
         f"<title>{html.escape(title)}</title><style>{css}</style></head><body>"
         '<div id="app"></div><noscript>请启用JavaScript，或查看同目录Excel明细。</noscript>'
-        f'<script id="report-data" type="application/json">{serialized}</script><script>{javascript}</script></body></html>'
+        f'<script id="report-data" type="{mode}">{serialized}</script><script>{javascript}</script></body></html>'
     )
 
 
