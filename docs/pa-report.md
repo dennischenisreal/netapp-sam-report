@@ -7,21 +7,22 @@ PA 是独立的 `netapp-pa-report` Skill。输入为用户提供的离线 Perfor
 九页包括 Node、Aggr、Volume、FlexGroup、Network Port、热点卷分析、
 协议与元数据、FabricPool、指标说明。
 
-当前为 **0.2.1 源码安装候选**，不是稳定 Release，也不是已认证的跨 Agent 包。
-三类报告的统一 Trend Skill 尚未完成，只有原容量趋势源码与后续接口计划。
+当前为 **0.2.2 源码安装候选**，不是稳定 Release，也不是已认证的跨 Agent 包。
+Volume 和 FlexGroup 的 IOPS、吞吐峰值取原生 1 分钟 Workload 最大值。
+缺少有效的一分钟证据时显示 N/A。Trend 应区分历史 5 分钟峰值。
 
 ## 下载完整源码
 
 两种方式择一：
 
 1. 克隆/下载本仓库，进入 `packages/pa`。
-2. 下载 [PA 完整源码 ZIP](../distribution/pa/netapp-pa-report-0.2.1-source.zip)
+2. 下载 [PA 完整源码 ZIP](../distribution/pa/netapp-pa-report-0.2.2-source.zip)
    和 [SHA256SUMS.txt](../distribution/pa/SHA256SUMS.txt)，在自己的机器核验后解压。
 
 ```powershell
-Get-FileHash -LiteralPath ./netapp-pa-report-0.2.1-source.zip -Algorithm SHA256
+Get-FileHash -LiteralPath ./netapp-pa-report-0.2.2-source.zip -Algorithm SHA256
 Get-Content -LiteralPath ./SHA256SUMS.txt
-Expand-Archive -LiteralPath ./netapp-pa-report-0.2.1-source.zip -DestinationPath ./PA-Source
+Expand-Archive -LiteralPath ./netapp-pa-report-0.2.2-source.zip -DestinationPath ./PA-Source
 Set-Location ./PA-Source/netapp-pa-report
 ```
 

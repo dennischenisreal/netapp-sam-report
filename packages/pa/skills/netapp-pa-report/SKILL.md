@@ -6,7 +6,7 @@ description: Generate recurring NetApp ONTAP PA performance Excel reports from o
 # NetApp PA Report
 
 This Skill is the installed entry to the managed `netapp-pa-report` project,
-not a second copy of its parsers. Current package baseline: version 0.2.1.
+not a second copy of its parsers. Current package baseline: version 0.2.2.
 
 ## Generate A Report
 
@@ -39,6 +39,8 @@ Deliver only after the builder and `verify_performance_compact.py` succeed.
 Retain the private run directory for provenance and later comparisons.
 Inspect generated previews if the layout, labels, or rendering dependencies changed.
 Report data gaps and calibration limits; never turn unavailable counters into zero.
+For volume IOPS and throughput, the peak is the maximum valid native one-minute
+Workload rate. Follow the report contract for multi-node and missing samples.
 
 ## Maintain Or Extend
 

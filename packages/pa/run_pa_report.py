@@ -264,6 +264,7 @@ def main():
     try:
         from pa_compact_counters import collect
         from pa_asup_network import collect as collect_network
+        from pa_workload_peaks import apply as apply_workload_peaks, extract as extract_workload
         from prepare_performance_report import prepare as prepare_baseline
         from prepare_performance_compact import prepare as prepare_compact
         from run_performance_v2 import build
@@ -276,8 +277,11 @@ def main():
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
             jobs = [pool.submit(collect, path, by_sha[sha], args.counter_cache)
                     for sha, (path, _) in selected.items()]
+            workload_jobs = [pool.submit(extract_workload, path, by_sha[sha])
+                             for sha, (path, _) in selected.items()]
             for job in jobs:
                 job.result()
+            workload = [job.result() for job in workload_jobs]
         network = run / "asup/network_roles.json"
         if args.asup:
             collect_network(batch, args.asup, network.parent)
@@ -286,6 +290,9 @@ def main():
         prepare_compact(baseline, report, args.counter_cache, network, config)
         model = load(report / "report_model.json")
         delivery_metadata(model, batch)
+        peaks = apply_workload_peaks(model, workload)
+        save(report / "workload-source.json", workload)
+        save(report / "workload-peaks.json", peaks)
         model.update(software_version=VERSION, batch_id=state["batch_id"], batch_label=args.label)
         save(report / "report_model.json", model)
         build(report, manage_export=True)

@@ -16,6 +16,7 @@ from prepare_performance_report import all_links_down
 from prepare_performance_compact import load
 from performance_analysis import Analysis
 from prepare_performance_report import bin_intervals, port_utilization
+from pa_workload_peaks import METRIC_VERSION, calculate
 
 
 def duration_check(rows, threshold):
@@ -78,6 +79,15 @@ def verify_native_thresholds(model, old, baseline):
 def verify(directory, baseline):
     model = json.loads((directory / "report_model.json").read_text(encoding="utf-8"))
     old = json.loads((baseline / "report_model.json").read_text(encoding="utf-8"))
+    peaks = {}
+    if model.get("metric_version") == METRIC_VERSION:
+        workload_source = load(directory / "workload-source.json")
+        batch = load(baseline / "data/batch.json")
+        assert sorted((s["node"], s["cluster_uuid"], s["sha256"]) for s in workload_source) == sorted(
+            (n["node"], n["cluster_uuid"], n["source_sha256"]) for n in batch)
+        peaks = calculate(model, workload_source)
+        evidence = load(directory / "workload-peaks.json")
+        assert json.loads(json.dumps(peaks)) == evidence
     target = directory / model["output_filename"]
     with zipfile.ZipFile(target) as archive:
         assert archive.testzip() is None
@@ -141,10 +151,12 @@ def verify(directory, baseline):
                         "cpu_avg", "cpu_max", "read_io", "write_io", "read_lat", "write_lat",
                         "util_avg", "util_max", "zombie_blocks", "zombie_tib", "coverage"):
                 if key in prior:
-                    assert row[key] == prior[key], (a["name"], row["resource_id"], key)
-                    assert same_value(values[a["name"]].cell(r, keys.index(key) + 1).value, prior[key], {}), (
+                    revised = row["resource_id"] in peaks and key in ("iops_max", "io_max")
+                    expected_value = peaks[row["resource_id"]][key] if revised else prior[key]
+                    assert row[key] == expected_value, (a["name"], row["resource_id"], key)
+                    assert same_value(values[a["name"]].cell(r, keys.index(key) + 1).value, expected_value, {}), (
                         a["name"], r, key)
-                    baseline_checked += 1
+                    baseline_checked += not revised
             if "read_ops_ratio" in row:
                 for suffix in ("ops", "bytes"):
                     x, y = row[f"read_{suffix}_ratio"], row[f"write_{suffix}_ratio"]
@@ -198,6 +210,7 @@ def verify(directory, baseline):
         "file": str(target.resolve()), "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
         "sheet_count": len(expected), "all_model_cells_checked": checked,
         "baseline_metric_cells_unchanged": baseline_checked,
+        "workload_peak_rows": dict(collections.Counter(p["status"] for p in peaks.values())),
         "resource_counts": {s["name"]: len(s["rows"]) for s in model["sheets"]},
         "flexgroup_tables": len(values["FlexGroup"].tables),
         "port_purpose_known": sum(bool(r["purpose_roles"]) for r in network["rows"]),

@@ -3,7 +3,7 @@
 | 报告 | GitHub 源码 | 分发候选 |
 | --- | --- | --- |
 | SAM | [src](../src/) | [原有 Skill ZIP](../distribution/netapp-sam-report-portable.zip) |
-| PA | [packages/pa](../packages/pa/) | [可导入 Skill ZIP](../distribution/pa/netapp-pa-report-portable.zip)，同时保留 0.1.1、0.2.0、0.2.1 源码 ZIP |
+| PA | [packages/pa](../packages/pa/) | [可导入 Skill ZIP](../distribution/pa/netapp-pa-report-portable.zip)，同时保留 0.1.1、0.2.0、0.2.1 源码 ZIP，新增 [0.2.2 源码 ZIP](../distribution/pa/netapp-pa-report-0.2.2-source.zip) |
 | Trend | [packages/trend](../packages/trend/) | [可导入 Skill ZIP](../distribution/trend/netapp-trend-report-portable.zip) |
 
 首次安装见 [中文指南](install-zh.md)。三类报表分别使用各自的解析器和版本。Trend 从既有 SAM/PA Excel 读入，对站点、日期、采样窗口和可比性做检查。

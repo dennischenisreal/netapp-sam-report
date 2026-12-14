@@ -2,3 +2,4 @@
 1c0af3f35b3f18e030a59cee721e2830fcdd02dad5317775728fe84a01918167  netapp-pa-report-0.2.0-source.zip
 6c419a1b5c3eb65da950e85ae8cfb323a64605e5cc19771d1bc9c54ba28b9ab2  netapp-pa-report-0.2.1-source.zip
 d68946284b6535a30d7d05acd37034802e0a8f922c3e2e5e8fe95fad9b5771eb  netapp-pa-report-portable.zip
+1af4426f4d06c8ddf16f8e191a2a704b1c6a65fbb1280878925f652ab99c2a4f  netapp-pa-report-0.2.2-source.zip

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2 - 2026-12-14
+
+- Use the highest valid native one-minute Workload rate for Volume and FlexGroup
+  IOPS and throughput peaks. Use direct parent Workloads for FlexGroups.
+- Verify PA identity, interval boundaries and resource mapping. Match active
+  node intervals before summing and retain N/A for unverified peaks.
+- Keep other metric sources and the nine-sheet layout. Record the peak source in
+  the workbook and bump the metric version for Trend compatibility.
+
 ## 0.2.1 - 2026-11-27
 
 - Name formal workbooks by the latest requested PA sampling end date in

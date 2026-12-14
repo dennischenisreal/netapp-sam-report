@@ -38,6 +38,19 @@ custom thresholds require coordinated analysis/header/verifier changes and revie
 - Typical native periods: CPU 5 seconds, system 1 minute, volume/network 5 minutes,
   aggregate bytes/latency 1 hour. Do not manufacture higher resolution. Short
   windows can legitimately lack two valid hourly points and show Aggr IO N/A.
+- Volume and FlexGroup IOPS and throughput peaks use the maximum valid native
+  one-minute rate from `kernel/opm/workload_queue_nblade`, separately for each
+  metric. IOPS uses read, write and other; throughput uses read and write bytes.
+  Resolve the Workload archive UUID and its volume identity. A FlexGroup parent
+  uses its direct Workload. Keep component rows independent.
+- Sum contributing active nodes only for matching native start and end boundaries
+  (250 ms clock-jitter tolerance). Never add an independent node's peak,
+  interpolate a staggered minute or substitute a five-minute peak. Missing,
+  ambiguous or incompatible peak evidence is N/A. Report scope is the observed
+  PA batch. Node system and Aggr storage counters have their own native scope.
+- Keep volume mean, P95, latency and other analyses on their existing sources.
+  Distinguish the Workload peak source from the native sampling label so Trend
+  can avoid comparisons with the previous five-minute peak methodology.
 - Cross-preset/member alignment uses fully covered common 5-minute bins.
   Intersect valid intervals; weight latency by operation counts, not arithmetic means.
 - Read/write operation ratios and byte ratios use their respective common

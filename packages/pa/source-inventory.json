@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report": "pa",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "kind": "source-install-candidate",
   "files": [
     {
@@ -26,8 +26,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2487,
-      "sha256": "47aa7eba08864e458f667a250473d2e4ed90d5d49d77d75f0f20750d5c276897"
+      "bytes": 2960,
+      "sha256": "19478e88d915f115d72a1a9a0d894813e428e562d46d0b9cc949acee4c981eaf"
     },
     {
       "path": "README.md",
@@ -37,7 +37,7 @@
     {
       "path": "VERSION",
       "bytes": 6,
-      "sha256": "71015c979ccb0fc8a0be7ca0ae83046ab045cdc2c8faa09fb2f0f7e440f9b4a6"
+      "sha256": "998f6b887ed7a6ef44e84210d0237b715bed42ea7254f48dc418afec0a484103"
     },
     {
       "path": "build_performance_workbook.mjs",
@@ -90,6 +90,11 @@
       "sha256": "1e16300cc6172d820408b5a89027e6fc85ca98e041a2ba736b99cd32ae744d25"
     },
     {
+      "path": "pa_workload_peaks.py",
+      "bytes": 10993,
+      "sha256": "0329e5539f5a6f8aaca352f750c97e404ebf915d903e28f8af65ac22d9548573"
+    },
+    {
       "path": "performance_analysis.py",
       "bytes": 63357,
       "sha256": "2d23e50e10a83a450abc5b1a2d3d46b426418dec53936ef2fb1810c78fad672d"
@@ -131,8 +136,8 @@
     },
     {
       "path": "run_pa_report.py",
-      "bytes": 16160,
-      "sha256": "8f78342314fd082c0f7d495f8062411a318b22aa41a22b83394d1d8a67c43b71"
+      "bytes": 16629,
+      "sha256": "eb8f0efccb18700817658d192c2528f48e97b44587ef245260018532e486dfd2"
     },
     {
       "path": "run_performance_v2.py",
@@ -141,8 +146,8 @@
     },
     {
       "path": "skills/netapp-pa-report/SKILL.md",
-      "bytes": 4687,
-      "sha256": "f2dfdb60e525c8cb1da80d75b07e9273859e839444e736fc7d23e5e7b2f8302f"
+      "bytes": 4845,
+      "sha256": "9add54decb82591c1a9ebce55281bdbe81acc979b75bbf581f869a544a293711"
     },
     {
       "path": "skills/netapp-pa-report/agents/openai.yaml",
@@ -156,8 +161,8 @@
     },
     {
       "path": "skills/netapp-pa-report/references/report-contract.md",
-      "bytes": 7232,
-      "sha256": "0cda7f11ba00427eea73bd9a4ca6edf5ed2dafa58ac185a43b6d90f21501dd3d"
+      "bytes": 8230,
+      "sha256": "02701911efe29f120426e5637f403efb19736aaeacfdd9930022c14920180c6d"
     },
     {
       "path": "skills/netapp-pa-report/scripts/run.py",
@@ -183,6 +188,11 @@
       "path": "test_pa_workflow.py",
       "bytes": 12718,
       "sha256": "a2bddebf065c384c441346a689064e76f63f485fd8f35579d0cd59ece1cc2e34"
+    },
+    {
+      "path": "test_pa_workload_peaks.py",
+      "bytes": 3591,
+      "sha256": "5e8109d79fee86d7828173aa27e8d1b8fe5469781a097e47e3ca7444c1ee30e8"
     },
     {
       "path": "test_performance_compact.py",
@@ -226,8 +236,8 @@
     },
     {
       "path": "verify_performance_compact.py",
-      "bytes": 12532,
-      "sha256": "063a3f7ae08ed9eab408f2945c637a1d8823b27a8ce54d7f62e1ec279e81016a"
+      "bytes": 13422,
+      "sha256": "1389c4c6b0a7532e2298e0705494a3dd3609daf23f015a12ace95f8df7088441"
     },
     {
       "path": "verify_performance_v2.py",
